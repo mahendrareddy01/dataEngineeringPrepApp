@@ -1,0 +1,1105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pipeline Prep: Data Engineering Roadmap and Tracker</title>
+<meta name="claude:search" content="A data engineering interview preparation app. Sign in, follow a six-phase roadmap, open a page for each technology (SQL, Python, Spark, Kafka, Airflow, dbt and more) with topics to tick off, interview questions and links, keep a to-do list and log daily study hours with a streak.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap">
+<style>
+:root{--bg:#eef2f6;--panel:#fff;--ink:#14213d;--mute:#5b6781;--line:#d6dde8;--acc:#0f766e;--accInk:#fff;--hi:#f2a900;--soft:#e2f1ef;--bad:#b42318;--accent2:#315fcb;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1626;--panel:#16213a;--ink:#e8edf7;--mute:#9aa7c2;--line:#27355a;--acc:#2dd4bf;--accInk:#0e1626;--soft:#143337;--bad:#ff8a80;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1626;--panel:#16213a;--ink:#e8edf7;--mute:#9aa7c2;--line:#27355a;--acc:#2dd4bf;--accInk:#0e1626;--soft:#143337;--bad:#ff8a80;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif}
+h1{font-size:clamp(26px,4vw,38px);margin:0 0 6px;line-height:1.15;letter-spacing:-.02em}
+h2{font-size:20px;margin:0 0 10px}
+h3{font-size:16px;margin:0}
+p{margin:0 0 10px}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
+.mute{color:var(--mute)}
+.btn{display:inline-block;background:var(--acc);color:var(--accInk);border:0;border-radius:9px;padding:11px 18px;font-weight:800;text-decoration:none;text-align:center;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 5px 16px rgba(15,118,110,.18)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+input[type=text],input[type=date],input[type=number],textarea{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%}
+label.l{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;margin-bottom:18px;box-shadow:0 1px 2px rgba(20,33,61,.03)}
+.shell{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+.side{position:sticky;top:0;align-self:start;height:100vh;padding:22px 14px;border-right:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;gap:4px}
+.brand{font-weight:800;font-size:22px;margin:0 8px 16px}
+.brand b{color:var(--acc)}
+.side a{padding:10px 12px;border-radius:8px;text-decoration:none;font-weight:700;color:var(--mute)}
+.side a.on,.bnav a.on{background:var(--soft);color:var(--acc)}
+.who{margin-top:auto;padding:8px;font-size:14px}
+main{padding:28px 24px 48px;max-width:1120px;width:100%}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 24px;background:color-mix(in srgb,var(--panel) 92%,transparent);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:4;backdrop-filter:blur(12px)}
+.topbar-title{font-weight:800;font-size:14px}
+.topbar-sub{display:block;color:var(--mute);font-size:12px;font-weight:500}
+.icon-btn{display:inline-grid;place-items:center;width:38px;height:38px;border:1px solid var(--line);border-radius:50%;background:var(--panel);color:var(--ink);font-size:18px}
+.icon-btn:hover{border-color:var(--acc);color:var(--acc)}
+.bnav,.mtop{display:none}
+@media(max-width:860px){
+ .shell{display:block}.side{display:none}
+ .mtop{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--panel);border-bottom:1px solid var(--line)}
+ .mtop .brand{margin:0}
+ main{padding:20px 16px 96px}
+ .bnav{display:flex;position:fixed;left:0;right:0;bottom:0;background:var(--panel);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+ .bnav a{flex:1;text-align:center;padding:8px 2px;font-size:13px;font-weight:700;text-decoration:none;color:var(--mute);border-radius:8px}
+}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:16px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+.stat b{display:block;font-size:24px;font-weight:800}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.tcard{display:block;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.tcard:hover{border-color:var(--acc)}
+.tcard h3{margin-bottom:4px}
+.tcard .bar{margin-top:12px}
+.phase{border-left:4px solid var(--line);padding:0 0 4px 18px;margin-left:6px;margin-bottom:22px}
+.phase.now{border-color:var(--hi)}
+.phase.done{border-color:var(--acc)}
+.step{display:flex;gap:12px;align-items:center;justify-content:space-between;text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:8px}
+.step:hover{border-color:var(--acc)}
+.step .bar{width:90px;flex:none}
+.pill{font-size:12px;font-weight:700;background:var(--hi);color:#14213d;border-radius:20px;padding:2px 10px;margin-left:8px;white-space:nowrap}
+.chk{display:flex;align-items:flex-start;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.chk:last-child{border:0}
+.chk input{width:22px;height:22px;accent-color:var(--acc);flex:none;margin-top:2px}
+.chk.done span{text-decoration:line-through;color:var(--mute)}
+.chk .x{margin-left:auto;background:none;border:0;color:var(--mute);font-size:22px;padding:0 6px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row>input[type=text]{flex:1 1 200px;width:auto}
+.row>input[type=date]{width:auto}
+.tabs{display:flex;gap:6px;margin:12px 0}
+.tabs button{border:1px solid var(--line);background:transparent;border-radius:20px;padding:6px 14px;font-weight:700;color:var(--mute)}
+.tabs button.on{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
+.chart{display:flex;align-items:flex-end;gap:10px;height:150px;margin-top:12px}
+.chart div{flex:1;text-align:center;font-size:12px;color:var(--mute)}
+.chart i{display:block;background:var(--acc);border-radius:5px 5px 0 0;min-height:3px;margin-bottom:4px}
+.chart i.hit{background:var(--hi)}
+.crumb{display:inline-block;margin-bottom:12px;font-weight:700;color:var(--mute);text-decoration:none}
+.nav2{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.late{color:var(--bad);font-weight:700}
+.gate{min-height:100vh;display:grid;place-items:center;padding:20px}
+.gate .card{max-width:420px;width:100%;padding:28px;margin:0}
+.gate .btn{width:100%;margin-top:10px}
+.toast{position:fixed;top:12px;left:50%;transform:translateX(-50%);background:var(--bad);color:#fff;padding:8px 16px;border-radius:8px;z-index:9;display:none}
+.code{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace;margin:0 0 10px}
+.editor{display:block;width:100%;min-height:220px;resize:vertical;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:14px;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace;tab-size:2}
+.editor-help{font-size:13px;color:var(--mute)}
+.result{overflow:auto;max-height:420px;margin-top:12px}
+.result.error{color:var(--bad)}
+.result table{border-collapse:collapse;width:100%;font-size:14px}
+.result th,.result td{border:1px solid var(--line);padding:7px 10px;text-align:left;white-space:nowrap}
+.result th{background:var(--soft)}
+.result .status{padding:10px;border-radius:8px;background:var(--soft);white-space:pre-wrap}
+.ask{padding:7px 14px;font-size:14px}
+.ans{white-space:pre-wrap;background:var(--soft);border-radius:8px;padding:12px;margin-top:10px;font-size:15px}
+.ans h3{margin:18px 0 6px}
+.ans h3:first-child{margin-top:0}
+.ans p{margin:0 0 10px}
+.ans .code{margin-top:8px}
+.ans:empty{display:none}
+#srch{margin:8px 0}
+.lesson-intro{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:start;padding:18px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(135deg,var(--soft),var(--panel));margin:12px 0}
+.lesson-kicker{display:inline-block;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--acc);margin-bottom:5px}
+.lesson-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.lesson-section{padding:15px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.lesson-section h3{margin-bottom:7px}
+.lesson-section p{margin:0;color:var(--mute)}
+.lesson-examples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.lesson-example{padding:15px;border-left:3px solid var(--acc);border-radius:8px;background:var(--soft)}
+.lesson-example h3{font-size:14px;margin-bottom:6px}
+.lesson-example p{font-size:14px;margin:0}
+.lesson-checklist{margin:10px 0 0;padding-left:22px}
+.lesson-checklist li{margin:6px 0}
+.flow-diagram{display:block;width:100%;max-width:920px;height:auto;margin:12px auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px}
+.flow-node{fill:var(--soft);stroke:var(--acc);stroke-width:2}
+.flow-node-text{fill:var(--ink);font-size:14px;font-weight:700;text-anchor:middle}
+.flow-arrow{stroke:var(--acc);stroke-width:2;fill:none}
+.diagram-caption{font-size:13px;color:var(--mute);text-align:center;margin:6px 0 14px}
+.concept-visual{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:16px 0}
+.concept-visual .visual-step{position:relative;padding:14px 10px;text-align:center;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-size:13px}
+.concept-visual .visual-step:not(:last-child)::after{content:'→';position:absolute;right:-10px;top:50%;transform:translateY(-50%);color:var(--acc);font-weight:900;z-index:2}
+.concept-visual .visual-step b{display:block;color:var(--acc);font-size:11px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px}
+.visual-check{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.visual-check div{padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--soft)}
+.visual-check b{display:block;font-size:12px;color:var(--acc);margin-bottom:4px}
+.code-walkthrough{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
+.code-walkthrough div{padding:12px;border-left:3px solid var(--accent2);background:var(--panel);border-radius:8px}
+.code-walkthrough b{display:block;margin-bottom:4px}
+.self-check{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.self-check div{padding:14px;border:1px dashed var(--line);border-radius:10px}
+.tech-detail-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.tech-detail-grid div{padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.tech-detail-grid b{display:block;color:var(--acc);margin-bottom:5px}
+.lesson-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.concept-count{font-size:13px;color:var(--mute);font-weight:700}
+.search-empty{padding:22px;text-align:center;border:1px dashed var(--line);border-radius:12px;color:var(--mute)}
+@media(max-width:760px){.lesson-grid,.lesson-examples,.concept-visual,.visual-check,.code-walkthrough,.self-check,.tech-detail-grid{grid-template-columns:1fr}.lesson-intro{grid-template-columns:1fr}.topbar{padding:10px 16px}.concept-visual .visual-step:not(:last-child)::after{content:'↓';right:50%;top:auto;bottom:-14px;transform:translateX(50%)}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast" role="alert"></div>
+<script src="lesson-library.js"></script>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dk=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+const ago=n=>{const d=new Date();d.setDate(d.getDate()-n);return dk(d)};
+const D=s=>s.split(';');
+const P=[
+['Foundations','Weeks 1–6','Write confident SQL and Python, and work comfortably in a terminal.',['sql','python','linux']],
+['Data design','Weeks 7–9','Model data well and understand how warehouses work.',['model','dwh']],
+['Pipelines','Weeks 10–15','Transform, schedule and scale batch jobs.',['spark','dbt','airflow']],
+['Streaming and lakehouse','Weeks 16–18','Handle real-time data and open table formats.',['kafka','lake']],
+['Cloud and DevOps','Weeks 19–21','Run your pipelines in the cloud with containers and CI/CD.',['cloud','docker']],
+['Interview ready','Weeks 22–24','Design systems end to end and practise under time pressure.',['design']]];
+const STUDY_CONTEXT={
+  sql:{role:'SQL transforms rows and tables',input:'source tables, filters, joins, and aggregate keys',output:'a deterministic result set',checks:'row count, grain, duplicates, NULL policy, and query plan',normal:'A daily revenue query reads orders, filters paid records, groups by customer, and returns a stable sorted result.',edge:'A join key is duplicated or a right-side filter is placed in WHERE, which changes row counts or turns a left join into an inner join.',interview:'Explain the logical order of clauses, state the expected grain, and justify the join type and ranking function.'},
+  python:{role:'Python transforms and validates records',input:'files, API responses, lists, dictionaries, or streams',output:'clean records, aggregates, or files',checks:'types, missing values, duplicates, memory use, and failure behavior',normal:'A transform reads a batch of order dictionaries, filters paid records, aggregates by customer, and writes a stable output.',edge:'A malformed record appears, a key is missing, or the input is too large for memory; the code must fail clearly or process bounded chunks.',interview:'State the data structure, complexity, memory bound, and how you would test malformed and empty input.'},
+  linux:{role:'Linux commands control files, processes, and automation',input:'shell commands, files, environment variables, and schedules',output:'a repeatable command or script',checks:'exit code, permissions, quoting, logs, and resource use',normal:'A shell pipeline searches a log, extracts a field, counts values, and writes a concise report.',edge:'A path contains spaces, a command fails mid-pipeline, or a scheduled job runs with a different environment.',interview:'Explain the pipeline left to right, quote variables, and show how set -euo pipefail and exit codes make failures visible.'},
+  model:{role:'Data modeling defines the meaning and grain of warehouse records',input:'business processes, entities, measures, and history rules',output:'fact and dimension tables with explicit grain',checks:'grain, keys, history, cardinality, and double-counting risk',normal:'An order-line fact uses a declared grain and links to customer, product, and date dimensions.',edge:'Two facts with different grains are mixed, or a customer attribute is overwritten when history must be preserved.',interview:'Start with requirements and grain, then justify keys, fact type, and slowly changing dimension policy.'},
+  dwh:{role:'A warehouse separates storage and compute for analytics',input:'staging files or incremental change sets',output:'curated, queryable warehouse tables',checks:'partition pruning, scan cost, freshness, uniqueness, and rerun behavior',normal:'A daily load stages changed customers and merges them into a warehouse target.',edge:'A source key is duplicated, a partition is not filtered, or a retry appends the same rows twice.',interview:'Explain loading strategy, cost controls, recovery, and how you verify row counts and key uniqueness.'},
+  spark:{role:'Spark distributes transformations across partitions',input:'DataFrames, schemas, and cluster resources',output:'optimized distributed datasets',checks:'plan, partition sizes, skew, shuffle volume, and action timing',normal:'A DataFrame reads Parquet, filters paid orders, groups by country, and writes a partitioned result.',edge:'One customer key contains most rows, a Python UDF creates a bottleneck, or collect() tries to move the full dataset to the driver.',interview:'Explain the plan, narrow versus wide transformations, and how you would inspect the Spark UI and query plan.'},
+  dbt:{role:'dbt builds version-controlled warehouse transformations',input:'sources, models, tests, and Jinja context',output:'documented SQL models and test results',checks:'lineage, freshness, uniqueness, nulls, and incremental correctness',normal:'A staging model cleans raw orders, a mart model aggregates revenue, and tests protect keys and relationships.',edge:'An incremental model does not filter by updated_at, or a ref is used without a declared source dependency.',interview:'Explain ELT, ref/source lineage, materializations, testing, and the difference between a view and an incremental model.'},
+  airflow:{role:'Airflow schedules and observes task dependencies',input:'DAG definitions, data intervals, task state, and sensors',output:'scheduled, retryable pipeline runs',checks:'logical date, idempotency, retry policy, task duration, and backfill impact',normal:'A daily DAG extracts, transforms, and loads one data interval with explicit dependencies.',edge:'A rerun appends duplicates, catchup launches too many historical runs, or a task uses wall-clock time instead of the logical interval.',interview:'Explain DAGs, data intervals, retries, idempotency, monitoring, and how you would safely backfill.'},
+  kafka:{role:'Kafka stores ordered event streams by partition',input:'event keys, payloads, schemas, and consumer offsets',output:'durable, replayable topic records',checks:'partitioning, ordering, delivery semantics, schema compatibility, and duplicates',normal:'An order producer sends keyed events to a topic, and a consumer processes each partition independently.',edge:'A producer retries and duplicates an event, or events for one entity are split across partitions and lose ordering.',interview:'Explain key selection, partitions, offsets, delivery semantics, and how an idempotent sink prevents duplicates.'},
+  lake:{role:'A lakehouse adds table reliability to object storage',input:'files, table metadata, partitions, and schema changes',output:'transactional lake tables',checks:'file size, partition pruning, schema compatibility, compaction, and time travel',normal:'Raw JSON lands in bronze, clean data is conformed in silver, and business aggregates are published in gold.',edge:'Thousands of tiny files slow reads, or a schema change breaks an existing reader.',interview:'Compare a lake, warehouse, and lakehouse; explain table formats, partitioning, compaction, and governance.'},
+  cloud:{role:'Cloud services provide managed infrastructure for data platforms',input:'storage, IAM roles, networks, compute, and budgets',output:'secure, scalable, observable cloud resources',checks:'least privilege, encryption, network exposure, cost, and recovery',normal:'Raw data lands in object storage, a managed job transforms it, and a warehouse serves analytics.',edge:'A public bucket, long-lived key, or unbounded compute creates a security or cost incident.',interview:'Clarify requirements, select a service stack, explain IAM/networking, and name cost and recovery controls.'},
+  docker:{role:'Containers package a pipeline and its runtime',input:'base image, dependencies, configuration, and service definitions',output:'a reproducible container or compose stack',checks:'image size, dependency pinning, non-root execution, health, and secrets',normal:'A Dockerfile installs pinned dependencies, copies the ETL code, and starts a non-root process.',edge:'A mutable latest tag changes behavior, a secret is baked into a layer, or one service starts before its database is ready.',interview:'Explain image versus container, layers, compose, CI/CD, and how you would test and deploy a container safely.'},
+  design:{role:'System design combines requirements, architecture, and trade-offs',input:'volume, velocity, freshness, consumers, SLAs, and budget',output:'an end-to-end data architecture',checks:'capacity, correctness, recovery, observability, security, and cost',normal:'A streaming design ingests events, validates schemas, stores raw data, and publishes a trusted aggregate.',edge:'Freshness is not truly required, a streaming system is chosen without a recovery plan, or no ownership is assigned to failed data.',interview:'Clarify assumptions, draw the flow, justify each component, discuss failure modes, and close with monitoring and rollout.'}
+};
+let A={},smp;
+let theme=localStorage.getItem('de_theme')||'';
+function applyTheme(value){
+  theme=value||'';
+  if(theme)document.documentElement.dataset.theme=theme;
+  else delete document.documentElement.dataset.theme;
+  try{localStorage.setItem('de_theme',theme)}catch(e){}
+}
+function toggleTheme(){
+  const current=theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  applyTheme(current==='dark'?'light':'dark');
+  render();
+}
+applyTheme(theme);
+const answer=key=>A[key]?A[key].html?A[key].value:esc(A[key].value):'';
+const T=[
+['sql','SQL','The most tested skill in data engineering interviews. Learn to query, join and reshape data.',`Query fundamentals::SELECT picks columns, WHERE filters rows before grouping, GROUP BY aggregates, HAVING filters groups, ORDER BY sorts and LIMIT trims. The logical order is FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY, which is why aliases fail in WHERE.||Joins::Inner keeps matches only, left keeps every left row with NULLs for misses, full outer keeps both sides. Duplicate keys multiply rows, and a WHERE filter on the right table silently turns a left join into an inner join.||CTEs and subqueries::A CTE (WITH) names an intermediate result so queries read top to bottom. Correlated subqueries run once per row and can be slow, so prefer joins or window functions. Recursive CTEs walk hierarchies such as org charts.||Window functions::They compute across related rows without collapsing them. ROW_NUMBER, RANK and DENSE_RANK order rows inside a partition, LAG and LEAD read neighbours, and SUM OVER gives running totals. Top-N per group is the classic interview task.@@SELECT department, employee_name, salary,\n  DENSE_RANK() OVER (PARTITION BY department ORDER BY salary DESC) AS rnk\nFROM employees;||Aggregation and NULL handling::COUNT(*) counts rows while COUNT(col) skips NULLs. NULL never equals anything, so use IS NULL and COALESCE. Conditional aggregation (SUM with CASE) builds pivots in a single pass.||Indexes and query plans::An index, usually a B-tree, turns a full scan into a lookup but slows writes. Read EXPLAIN to spot full scans, poor join order and stale statistics. Wrapping an indexed column in a function inside WHERE prevents index use.||Transactions and ACID::Atomicity, consistency, isolation and durability keep data correct under failure and concurrency. Lower isolation levels are faster but allow dirty, non-repeatable and phantom reads.||Set operations and deduplication::UNION removes duplicates, UNION ALL keeps them and is faster. To deduplicate, use ROW_NUMBER over the business key ordered by update time and keep row 1. EXCEPT and INTERSECT compare datasets.`,'Find the second highest salary in each department;RANK vs DENSE_RANK vs ROW_NUMBER;How would you speed up a slow query?;Remove duplicate rows but keep the most recent one','Mode SQL Tutorial|https://mode.com/sql-tutorial;LeetCode SQL 50|https://leetcode.com/studyplan/top-sql-50/;PostgreSQL documentation|https://www.postgresql.org/docs/current/'],
+['python','Python','The main language for pipelines, scripts and tests. Aim for clean, testable code.',`Core data structures::Lists are ordered and mutable, tuples are immutable, sets hold unique values with fast membership checks, and dicts map keys to values in O(1) on average. Pick the structure that fits the access pattern and use comprehensions for clear transforms.||Generators and iterators::Generators yield one item at a time, so a huge file is processed in constant memory. Use them for streaming reads and chunked loads instead of building giant lists.@@def read_rows(path):\n    with open(path) as f:\n        for line in f:\n            yield line.rstrip().split(",")||File formats::CSV is simple but untyped, JSON is nested and flexible, Parquet is columnar, compressed and typed, so it suits analytics. Know when to choose each and how schemas evolve over time.||pandas and data cleaning::DataFrames support joins, groupby, pivots and type conversion. Handle missing values, duplicates and mixed types deliberately. When data outgrows memory, read in chunks or move to Spark or DuckDB.||APIs and retries::Use requests with timeouts, pagination and exponential backoff. Treat rate limits and partial failures as normal, and make each load safe to run twice.||Testing, logging and errors::Write pytest tests for transformation functions using small fixtures. Log with context such as run id and row counts instead of print. Catch specific exceptions and fail loudly on bad data.||Environments and packaging::Use virtual environments and pinned dependencies for reproducible runs. Keep configuration and secrets in environment variables, never in code. Type hints and linters catch bugs early.`,'Process a 50 GB file with 8 GB of RAM;List vs tuple vs set: when to use each;Deduplicate records but keep the latest one','Real Python|https://realpython.com/;pandas user guide|https://pandas.pydata.org/docs/user_guide/index.html;NeetCode roadmap|https://neetcode.io/roadmap'],
+['linux','Linux, shell and Git','Every pipeline runs on a server and lives in a repository.',`Files and permissions::chmod and chown control read, write and execute for user, group and others. Know ls -l output, pipes, redirection, and how to find large files with du and find.||Text processing::grep searches, sed edits streams, awk handles columns, and sort with uniq counts values. Chained with pipes they answer most log questions in seconds.@@grep ERROR app.log | awk '{print $5}' | sort | uniq -c | sort -nr | head||Shell scripting::Bash scripts automate repeated work. Start with set -euo pipefail so failures stop the script, quote variables, and check exit codes.||Cron and processes::Cron schedules jobs with five time fields. Use ps, top and kill to inspect and stop processes, and nohup or systemd for long-running jobs.||SSH and environment::SSH keys give secure remote access. Environment variables carry configuration, and secrets must never be committed. Know how to copy files with scp and tunnel a port.||Git workflow::Branch per change, commit small and open pull requests for review. Merge preserves history while rebase rewrites it into a straight line, so never rebase shared branches. Resolve conflicts calmly and use .gitignore for data and secrets.`,'Find the 10 largest files on a server;Merge vs rebase: when do you use each?;How do you run a script every night and know when it fails?','Linux Journey|https://linuxjourney.com/;Pro Git book|https://git-scm.com/book/en/v2'],
+['model','Data modeling','Design tables so analytics is fast, correct and easy to change.',`OLTP vs OLAP::OLTP systems handle many small transactions on normalized tables. OLAP systems scan large volumes for analysis, so they favour denormalized, columnar designs. Pipelines move data from the first kind to the second.||Normalization::1NF removes repeating groups, 2NF removes partial dependencies and 3NF removes transitive dependencies. It prevents update anomalies in source systems, while analytics often denormalizes on purpose.||Star schema::A central fact table holds measures such as amount and quantity plus foreign keys to dimension tables such as customer, product and date. It is simple for analysts and fast to join.||Facts and grain::Declare the grain first, for example one row per order line. Fact types are transaction, periodic snapshot and accumulating snapshot. Mixed grains in one table cause double counting.||Slowly changing dimensions::Type 1 overwrites, type 2 adds a new row with valid_from, valid_to and a current flag, and type 3 keeps the previous value in an extra column. Type 2 preserves history and is the one interviewers ask about.||Surrogate keys and conformed dimensions::Surrogate keys decouple the warehouse from source system ids. Conformed dimensions are shared across fact tables so different business processes can be compared consistently.||Data vault and medallion layers::Data vault models hubs, links and satellites for auditability. Medallion layers (bronze raw, silver cleaned, gold business-ready) organize lakehouse tables by quality.`,'Design a schema for a ride-sharing app;How do you implement SCD type 2?;Star schema vs snowflake schema: trade-offs','Kimball dimensional modeling|https://www.kimballgroup.com/data-warehouse-business-intelligence-resources/kimball-techniques/dimensional-modeling-techniques/;Designing Data-Intensive Applications|https://dataintensive.net/'],
+['dwh','Data warehousing','Columnar analytics databases such as Snowflake and BigQuery.',`Warehouse architecture::Cloud warehouses separate compute from storage, so each scales on its own. Data lands in staging, is transformed, then served to BI tools and analysts.||Columnar storage::Columns are stored together, compress well and are read selectively, so analytic queries touch only the columns they need. Row stores suit single-record lookups.||Partitioning and clustering::Partitions split a table, often by date, so queries skip irrelevant data. Clustering orders rows within partitions. Filter on the partition column to cut cost and time.||Snowflake essentials::Virtual warehouses provide compute, stages hold files, and COPY INTO loads them. Time travel and zero-copy cloning support recovery and testing, and streams with tasks enable incremental pipelines.||BigQuery essentials::It is serverless and billed by data scanned or slot usage. Partition and cluster tables, avoid SELECT *, and use materialized views for repeated aggregates.||Loading patterns::Full loads replace everything. Incremental loads move only new or changed rows using a watermark or change data capture, and upserts use MERGE.@@MERGE INTO dim_customer t\nUSING staging_customer s ON t.id = s.id\nWHEN MATCHED THEN UPDATE SET t.email = s.email\nWHEN NOT MATCHED THEN INSERT (id, email) VALUES (s.id, s.email);||Cost and performance::Right-size compute, auto-suspend idle warehouses, prune partitions, use result caching and avoid repeated heavy joins. Review the most expensive queries every week.`,'Why is columnar storage faster for analytics?;How do you reduce a warehouse bill?;Full load vs incremental load: how do you choose?','Snowflake documentation|https://docs.snowflake.com/;BigQuery documentation|https://cloud.google.com/bigquery/docs'],
+['spark','Spark','Distributed processing for data too large for one machine.',`Architecture::A driver plans the job and executors run tasks on partitions across the cluster. A cluster manager such as YARN, Kubernetes or Databricks allocates resources.||DataFrames and Spark SQL::DataFrames are distributed tables with a schema, optimized by the Catalyst planner. Prefer built-in functions over Python UDFs, which are much slower.@@df = spark.read.parquet("s3://bucket/orders")\nout = (df.filter("status = 'PAID'")\n         .groupBy("country").sum("amount"))||Lazy evaluation::Transformations such as filter, select and join only build a plan. Actions such as count, show and write trigger execution, which lets Spark optimize the whole pipeline.||Narrow vs wide transformations::Narrow ones (map, filter) work inside one partition. Wide ones (groupBy, join) shuffle data across the network, which is the main cost to minimize.||Partitioning and skew::Too few partitions underuse the cluster and too many add overhead. Skew means one key holds most rows; fix it with salting, broadcast joins or adaptive query execution.||Joins and broadcast::A broadcast join sends a small table to every executor and avoids a shuffle. Large-to-large joins use sort-merge joins, where pre-partitioning or bucketing helps.||Caching and memory::cache or persist keeps a reused DataFrame in memory or on disk. Out-of-memory errors usually come from skew, very wide rows, collect() on large data or too little executor memory.||Structured Streaming::The same DataFrame API handles unbounded data in micro-batches. Use checkpoints for recovery, watermarks for late data and idempotent sinks for exactly-once results.`,'Your Spark job is slow. How do you find out why?;repartition vs coalesce;How do you fix data skew in a join?','Spark documentation|https://spark.apache.org/docs/latest/;Data Engineering Zoomcamp|https://github.com/DataTalksClub/data-engineering-zoomcamp'],
+['dbt','dbt and ELT','Version-controlled SQL transformations with tests and docs.',`ELT vs ETL::ELT loads raw data into the warehouse first and transforms it there with SQL on warehouse compute. dbt handles the transform step while ingestion tools such as Fivetran or Airbyte handle loading.||Models, sources and ref::A model is a SELECT saved as a view or table. source() declares raw tables and ref() links models, so dbt builds the dependency graph and run order for you.@@select order_id, customer_id, amount\nfrom {{ ref('stg_orders') }}\nwhere status = 'paid'||Materializations::View, table, incremental and ephemeral trade freshness against cost. Incremental models process only new rows using is_incremental().||Tests and documentation::Generic tests (unique, not_null, relationships, accepted_values) catch bad data and singular tests are custom SQL. Docs and lineage graphs are generated from YAML descriptions.||Snapshots::Snapshots implement SCD type 2 on mutable source tables by recording changes over time with validity dates.||Macros and CI::Jinja macros remove repeated SQL. Run dbt build in CI on every pull request, with slim CI so only changed models are tested before merge.`,'Table vs view vs incremental model;How do you test data quality in dbt?;What is the difference between ETL and ELT?','dbt documentation|https://docs.getdbt.com/docs/introduction;dbt Learn|https://learn.getdbt.com/'],
+['airflow','Orchestration (Airflow)','Schedule, retry and monitor pipelines.',`DAGs and tasks::A DAG is a directed acyclic graph of tasks with dependencies. Operators define what each task does, and the scheduler decides when it runs.@@with DAG("daily_sales", start_date=datetime(2026, 1, 1),\n         schedule="@daily", catchup=False) as dag:\n    extract >> transform >> load||Scheduling and data intervals::Each run covers a data interval, such as one day, and starts after that interval ends. Understanding logical date versus actual run time avoids off-by-one-day bugs.||Retries and failure handling::Set retries, retry delays and timeouts per task. Alerts, SLAs and callbacks tell you when a pipeline breaks, ideally before consumers notice.||Idempotency::A rerun must give the same result with no duplicates. Overwrite a partition or use MERGE keyed on business ids instead of blind appends.||Backfills and catchup::Backfills rerun past intervals after a fix or for a new pipeline. Control concurrency so backfills do not overload source systems.||Sensors, XComs and dependencies::Sensors wait for files or upstream work. XComs pass small metadata between tasks, so pass large data through storage instead. Task groups and datasets keep big DAGs readable.||Executors and alternatives::Local, Celery and Kubernetes executors scale tasks in different ways. Dagster (asset-based) and Prefect are modern alternatives worth knowing.`,'What makes a pipeline idempotent?;How do you backfill six months of data?;What would you monitor in a production DAG?','Airflow documentation|https://airflow.apache.org/docs/;Astronomer Academy|https://academy.astronomer.io/'],
+['kafka','Streaming (Kafka)','Move and process events in real time.',`Topics and partitions::A topic is a named log split into partitions. Ordering is guaranteed only within a partition, so choose keys that send related events to the same one.||Producers::Producers write to topics with a key that decides the partition. Setting acks=all with retries and idempotence prevents loss and duplicates.@@producer.send("orders", key=order_id, value=payload)||Consumers and groups::Consumers in a group split partitions between them for parallelism. Offsets record progress, and committing after processing gives at-least-once delivery.||Delivery semantics::At-most-once can lose data, at-least-once can duplicate it, and exactly-once needs idempotent producers plus transactions. Most pipelines choose at-least-once with idempotent sinks.||Retention and compaction::Topics keep data by time or size, and compacted topics keep the latest value per key. Retention enables replay when you need to reprocess.||Schema Registry::Avro or Protobuf schemas with compatibility rules let producers and consumers evolve independently without breaking each other.||Connect and stream processing::Kafka Connect moves data in and out with ready connectors, including change data capture from databases. Kafka Streams, Flink and Spark run windows, joins and aggregations, with watermarks for late events.`,'How does Kafka guarantee ordering?;Design a real-time clickstream pipeline;How do you handle duplicate events?','Kafka documentation|https://kafka.apache.org/documentation/;Flink documentation|https://nightlies.apache.org/flink/flink-docs-stable/'],
+['lake','Lakehouse and file formats','Store data cheaply in the lake with warehouse-like reliability.',`Lake, warehouse, lakehouse::Lakes store raw files cheaply, warehouses give fast SQL on structured data, and lakehouses add table reliability on lake storage so one copy serves both needs.||File formats::Parquet and ORC are columnar and compressed with embedded schemas, while Avro is row-based and good for streaming. Choose by read pattern.||Table formats::Delta Lake, Iceberg and Hudi add a transaction log over files, giving ACID commits, schema evolution, time travel and efficient upserts.||Partitioning and small files::Partition by commonly filtered columns of moderate cardinality. Many tiny files slow queries, so compact them regularly (OPTIMIZE or rewrite_data_files).||Medallion architecture::Bronze holds raw data as ingested, silver is cleaned and conformed, gold is aggregated for business use. Each layer can be rebuilt from the one before it.||Governance and catalogs::A catalog such as Unity, Glue or Hive Metastore tracks tables and permissions. Lineage, access control and quality checks make a lake trustworthy.`,'Why use Delta or Iceberg instead of plain Parquet?;How do you fix the small-file problem?;Explain the medallion architecture','Delta Lake docs|https://docs.delta.io/latest/index.html;Apache Iceberg docs|https://iceberg.apache.org/docs/latest/'],
+['cloud','Cloud (AWS, Azure, GCP)','Pick one cloud and learn its data services well.',`Object storage::S3, GCS and ADLS are cheap, durable and the base of most data platforms. Know storage classes, lifecycle rules and how key prefixes affect performance.||IAM and security::Give each service a role with least privilege and never put long-lived keys in code. Encrypt at rest and in transit, and keep secrets in a secrets manager.||Managed data services::AWS offers Glue, EMR, Redshift and Athena. GCP offers Dataflow, Dataproc and BigQuery. Azure offers Data Factory, Synapse and Databricks. Learn one stack deeply and map the others to it.||Networking basics::VPCs, subnets, private endpoints and security groups control who can reach your data. Public buckets are a common cause of breaches.||Cost management::Tag resources, set budgets and alerts, apply lifecycle policies, and use spot or serverless compute for bursty jobs.||Infrastructure as code::Terraform describes infrastructure in reviewed, versioned files. It makes environments repeatable and changes auditable.@@resource "aws_s3_bucket" "raw" {\n  bucket = "company-raw-data"\n}`,'Design a secure data lake on AWS;How do you control cloud cost?;Why use infrastructure as code?','AWS Skill Builder|https://skillbuilder.aws/;Terraform tutorials|https://developer.hashicorp.com/terraform/tutorials'],
+['docker','Docker and CI/CD','Package pipelines so they run the same everywhere.',`Images and containers::An image is a packaged filesystem plus a start command, and a container is a running instance. Containers make your pipeline behave identically on a laptop, in CI and in production.||Dockerfiles::Use a small base image, copy dependency files first to benefit from the layer cache, and run as a non-root user.@@FROM python:3.12-slim\nCOPY requirements.txt .\nRUN pip install -r requirements.txt\nCOPY . /app\nCMD ["python", "/app/etl.py"]||docker compose::Compose starts multi-service stacks locally, such as Postgres, Airflow and Kafka, from one YAML file. It is ideal for development and demos.||Kubernetes basics::Pods run containers, deployments keep them healthy, and jobs and cronjobs run batch work. Know how Airflow and Spark can run on Kubernetes.||CI/CD::On every pull request run linting, unit tests and SQL or dbt checks, then deploy automatically on merge. GitHub Actions is a common choice.||Testing and configuration::Unit test transformations, integration test against small datasets, and keep configuration and secrets outside the image.`,'Containerize a Python ETL job;How do you deploy pipeline code safely?;What runs in your CI for a data repo?','Docker get started|https://docs.docker.com/get-started/;GitHub Actions docs|https://docs.github.com/en/actions'],
+['design','System design and interviews','Put everything together and practise explaining your choices.',`Requirements and scale::Start with questions about data volume, velocity, freshness, consumers, SLAs and budget. Estimate events per second and storage per day before choosing tools.||Batch vs streaming::Batch is simpler and cheaper, while streaming gives low latency at higher complexity. Lambda runs both and Kappa uses streaming only. Choose by the freshness the business really needs.||Ingestion patterns::Pull from APIs, replicate databases with change data capture, land files or consume events. Land raw data unchanged first so you can always reprocess.||Data quality and observability::Check freshness, volume, schema, nulls and uniqueness at every stage. Alert on anomalies and track lineage so you know what a failure affects.||Reliability::Make jobs idempotent, retry with backoff, send bad records to a dead-letter queue and design for backfills. State your SLAs and recovery process.||Security and governance::Apply least privilege, mask or tokenize personal data, audit access and follow retention rules such as GDPR.||Interview approach::Clarify requirements, sketch the end-to-end flow, justify each technology, discuss trade-offs and failure modes, then cover monitoring. Prepare two or three project stories using the STAR format.`,'Design a pipeline for 1 billion events per day;How do you monitor data quality?;Walk me through a project you built end to end','System Design Primer|https://github.com/donnemartin/system-design-primer;Fundamentals of Data Engineering|https://www.oreilly.com/library/view/fundamentals-of-data/9781098108298/']
+].map(a=>{const cs=a[3].split('||').map(s=>{const[h,r]=s.split('::');const[x,c]=r.split('@@');return{t:h,x,c}});return{id:a[0],n:a[1],ds:a[2],cs,tp:cs.map(c=>c.t),q:D(a[4]),l:D(a[5]).map(x=>x.split('|'))}});
+const TM={};T.forEach(t=>TM[t.id]=t);
+const O=P.flatMap(p=>p[3]);
+const phOf=id=>P.findIndex(p=>p[3].includes(id));
+const SQL_EXAMPLES={
+  'Query fundamentals':`SELECT customer_id, SUM(order_amount) AS lifetime_value
+FROM orders
+WHERE order_status = 'paid'
+GROUP BY customer_id
+HAVING SUM(order_amount) > 100
+ORDER BY lifetime_value DESC;`,
+  Joins:`SELECT c.customer_id, c.customer_name, o.order_id
+FROM customers AS c
+LEFT JOIN orders AS o
+  ON o.customer_id = c.customer_id;`,
+  'CTEs and subqueries':`WITH daily_sales AS (
+  SELECT DATE(ordered_at) AS order_day,
+         SUM(order_amount) AS revenue
+  FROM orders
+  GROUP BY DATE(ordered_at)
+)
+SELECT order_day, revenue
+FROM daily_sales
+WHERE revenue > 100;`,
+  'Window functions':`SELECT department, employee_name, salary,
+       DENSE_RANK() OVER (
+         PARTITION BY department
+         ORDER BY salary DESC
+       ) AS salary_rank
+FROM employees;`,
+  'Aggregation and NULL handling':`SELECT COUNT(*) AS all_customers,
+       COUNT(email) AS customers_with_email
+FROM customers;`,
+  'Indexes and query plans':`CREATE INDEX idx_orders_ordered_at
+  ON orders (ordered_at);
+
+EXPLAIN
+SELECT order_id, order_amount
+FROM orders
+WHERE ordered_at >= DATE('2026-01-01');`,
+  'Transactions and ACID':`BEGIN;
+UPDATE accounts
+SET balance = balance - 50
+WHERE account_id = 1;
+UPDATE accounts
+SET balance = balance + 50
+WHERE account_id = 2;
+COMMIT;`,
+  'Set operations and deduplication':`WITH ranked AS (
+  SELECT *,
+         ROW_NUMBER() OVER (
+           PARTITION BY customer_id
+           ORDER BY updated_at DESC
+         ) AS row_num
+  FROM staging_customers
+)
+SELECT customer_id, email
+FROM ranked
+WHERE row_num = 1;`
+};
+const SQL_TASKS=[
+  {title:'Filter and aggregate',prompt:'Find each customer’s paid-order total. Return customer_id and total_spend, highest spend first.',code:`-- TODO: filter paid orders, group by customer, and sort by total_spend.
+SELECT customer_id, order_amount
+FROM orders;`,solution:`SELECT customer_id, SUM(order_amount) AS total_spend
+FROM orders
+WHERE order_status = 'paid'
+GROUP BY customer_id
+ORDER BY total_spend DESC;`},
+  {title:'Join customers to orders',prompt:'Keep every customer, including customers with no orders. Show the customer name and order id.',code:`-- TODO: join customers to orders without dropping customers who have no orders.
+SELECT customer_name
+FROM customers;`,solution:`SELECT c.customer_name, o.order_id
+FROM customers AS c
+LEFT JOIN orders AS o
+  ON o.customer_id = c.customer_id;`},
+  {title:'Rank salaries per department',prompt:'Rank employees by salary within each department. Keep ties at the same rank.',code:`-- TODO: use a window function partitioned by department.
+SELECT department, employee_name, salary
+FROM employees;`,solution:`SELECT department, employee_name, salary,
+       DENSE_RANK() OVER (
+         PARTITION BY department
+         ORDER BY salary DESC
+       ) AS salary_rank
+FROM employees;`},
+  {title:'Deduplicate latest customer rows',prompt:'Return one row per customer from staging_customers, keeping the most recently updated record.',code:`-- TODO: rank records per customer and keep the latest one.
+SELECT customer_id, email, updated_at
+FROM staging_customers;`,solution:`WITH ranked AS (
+  SELECT *,
+         ROW_NUMBER() OVER (
+           PARTITION BY customer_id
+           ORDER BY updated_at DESC, sequence_id DESC
+         ) AS row_num
+  FROM staging_customers
+)
+SELECT customer_id, email, updated_at
+FROM ranked
+WHERE row_num = 1;`}
+];
+const SQL_INTERVIEW={
+  'Query fundamentals':[
+    ['What is the difference between WHERE and HAVING?','WHERE filters individual input rows before GROUP BY. HAVING filters the groups after aggregation, so it can use aggregate conditions such as HAVING COUNT(*) > 1.'],
+    ['Why can’t a SELECT alias usually be used in WHERE?','Logical query processing evaluates FROM and WHERE before SELECT creates its output aliases. Use the source expression in WHERE or put the calculation in a subquery/CTE.']
+  ],
+  Joins:[
+    ['Why can a join unexpectedly increase row counts?','A join returns a row for every matching pair. If a key occurs multiple times on both sides, the matches multiply. Check uniqueness and grain on each side before joining or aggregating.'],
+    ['How do you keep unmatched rows from a left table?','Use LEFT JOIN and put right-table match conditions in ON when unmatched left rows must remain. A right-table predicate in WHERE filters out NULL-extended rows and can make the result behave like an inner join.']
+  ],
+  'CTEs and subqueries':[
+    ['When would you use a CTE instead of a subquery?','Use a CTE to name and organize a logical step, especially when it is reused or makes a multi-stage transformation easier to review. It does not automatically improve performance; inspect the plan for the target database.'],
+    ['How would you find rows that have no matching record?','Use NOT EXISTS correlated on the business key, or a LEFT JOIN followed by a NULL check on a non-nullable right-side key. Be careful with NOT IN when the subquery can return NULL.']
+  ],
+  'Window functions':[
+    ['Compare ROW_NUMBER, RANK, and DENSE_RANK.','ROW_NUMBER gives every row a unique sequence. RANK gives ties the same rank and leaves gaps; DENSE_RANK gives ties the same rank without gaps. Add a deterministic tie-breaker when exactly one row must win.'],
+    ['How do you return the top three salaries per department?','Compute DENSE_RANK() OVER (PARTITION BY department ORDER BY salary DESC) in a CTE, then filter rank <= 3. Use ROW_NUMBER instead if the requirement means exactly three rows per department.']
+  ],
+  'Aggregation and NULL handling':[
+    ['What is the difference between COUNT(*) and COUNT(column)?','COUNT(*) counts rows, including rows with NULL values. COUNT(column) counts only non-NULL values in that column. NULL is unknown, so compare with IS NULL rather than = NULL.'],
+    ['How would you replace missing aggregate output with zero?','Use COALESCE around the aggregate when appropriate, for example COALESCE(SUM(amount), 0). First confirm that zero is semantically correct; unknown or absent data is not always equivalent to zero.']
+  ],
+  'Indexes and query plans':[
+    ['How would you investigate a slow SQL query?','Reproduce it with representative parameters, inspect EXPLAIN/EXPLAIN ANALYZE, compare estimated and actual rows, and identify scans, joins, sorts, and spills. Reduce unnecessary data early, verify statistics and indexes, then benchmark the change.'],
+    ['Why not index every filtered column?','Indexes use storage and add work to inserts, updates, and deletes. Their usefulness depends on selectivity, query patterns, table size, and the database optimizer; measure with the actual plan rather than assuming an index will help.']
+  ],
+  'Transactions and ACID':[
+    ['What does atomicity protect in a data update?','Atomicity makes a group of changes all-or-nothing. For a transfer, debit and credit must commit together; on failure, roll back. Constraints and isolation address separate consistency and concurrency concerns.'],
+    ['What can a retry do to a non-idempotent transaction?','A retry can apply the same change twice. Use a unique operation/business key, an idempotency record, or an upsert strategy, and keep the write and deduplication decision transactionally consistent.']
+  ],
+  'Set operations and deduplication':[
+    ['How do you keep the latest record per business key?','Assign ROW_NUMBER() OVER (PARTITION BY business_key ORDER BY updated_at DESC, stable_tie_breaker DESC), then keep row_num = 1. The tie-breaker makes the selected row deterministic.'],
+    ['When should you use UNION ALL instead of UNION?','Use UNION ALL when duplicates are valid or already handled; it avoids the extra duplicate-removal work. UNION is for set semantics where duplicate rows must be removed.']
+  ]
+};
+const PYTHON_EXAMPLES={
+  'Core data structures':`orders = [
+    {"customer_id": 1, "amount": 25},
+    {"customer_id": 2, "amount": 40},
+]
+totals = {}
+for order in orders:
+    key = order["customer_id"]
+    totals[key] = totals.get(key, 0) + order["amount"]`,
+  'Generators and iterators':`def read_rows(path):
+    with open(path) as f:
+        for line in f:
+            yield line.rstrip().split(",")`,
+  'File formats':`import csv
+import json
+
+with open("orders.csv", newline="") as file:
+    rows = list(csv.DictReader(file))
+
+payload = json.loads('{"order_id": 7, "amount": 25}')`,
+  'pandas and data cleaning':`clean = (
+    df.drop_duplicates(subset=["order_id"], keep="last")
+      .assign(amount=lambda x: x["amount"].fillna(0))
+)`,
+  'APIs and retries':`import time
+import requests
+
+for attempt in range(5):
+    response = requests.get(url, timeout=20)
+    if response.status_code == 429 or response.status_code >= 500:
+        time.sleep(min(2 ** attempt, 60))
+        continue
+    response.raise_for_status()
+    payload = response.json()
+    break`,
+  'Testing, logging and errors':`def normalize_email(value):
+    return value.strip().lower()
+
+def test_normalize_email():
+    assert normalize_email(" A@EXAMPLE.COM ") == "a@example.com"`,
+  'Environments and packaging':`import os
+
+database_url = os.getenv("DATABASE_URL")
+if not database_url:
+    raise RuntimeError("DATABASE_URL is required")
+# Pin project dependencies in requirements.txt or a lock file.`
+};
+const PYTHON_INTERVIEW={
+  'Core data structures':[
+    ['When would you use a set instead of a list?','Use a set when uniqueness or fast membership checks are important and order/duplicates are not required. Use a list when preserving order, duplicates, or positional access matters.'],
+    ['How would you aggregate values by customer id?','Use a dictionary keyed by customer id, adding each row’s amount to the current total. This is one pass over the rows and uses memory proportional to the number of unique customers.']
+  ],
+  'Generators and iterators':[
+    ['How would you process a file larger than memory?','Iterate over it line by line or in bounded chunks rather than calling read() or building a list of all rows. A generator yields each result on demand, so working memory is bounded by the current record or chunk.'],
+    ['What is the trade-off of a generator?','It is lazy and generally single-pass; values are not available for random access and the source can fail midway. Add validation and checkpointing where recovery matters, and avoid re-reading an exhausted generator.']
+  ],
+  'File formats':[
+    ['When would you choose Parquet over CSV?','Choose Parquet for typed, compressed, column-oriented analytics where queries read selected columns. CSV is human-readable and widely supported but lacks strong types and often costs more to parse and scan.'],
+    ['How do you handle schema changes in incoming JSON?','Validate required fields and types, define defaults or a compatibility policy for optional changes, and quarantine or reject incompatible records with enough context to debug them. Track the schema version when possible.']
+  ],
+  'pandas and data cleaning':[
+    ['What should you check before dropping duplicates?','Define the business key, decide which record wins using a stable ordering, and measure how many rows will be removed. Do not deduplicate on every column if repeated events are legitimate.'],
+    ['What do you do when a dataset no longer fits in memory?','Avoid loading it all at once: select needed columns, filter early, read bounded chunks, or move the transformation to DuckDB or a distributed engine such as Spark.']
+  ],
+  'APIs and retries':[
+    ['How do you make a paginated API ingestion reliable?','Use timeouts, follow the API’s pagination token until completion, honor rate limits, and persist a checkpoint only after a page is safely written. Log page and row counts and make reruns idempotent.'],
+    ['Which failures should be retried?','Retry transient network errors, rate limits, and selected server errors with bounded exponential backoff and jitter. Do not blindly retry permanent client errors; surface them with response context.']
+  ],
+  'Testing, logging and errors':[
+    ['What would you unit test in a data pipeline?','Test pure transformations with small fixtures, including nulls, duplicates, empty input, malformed values, and boundary cases. Test I/O separately with controlled fakes or integration fixtures.'],
+    ['What should a useful pipeline log include?','Include run or task id, source interval, row counts, duration, and outcome. Avoid secrets and sensitive record contents; log enough context to diagnose the failure without dumping the dataset.']
+  ],
+  'Environments and packaging':[
+    ['How do you keep a pipeline reproducible across environments?','Use a virtual environment and lock or pin dependency versions, keep configuration outside the code, and build/test the same dependency set in CI and production.'],
+    ['Where should secrets and runtime configuration live?','Load them from a managed secret store or environment injected by the deployment platform. Validate required configuration at startup and never commit credentials or bake them into an image.']
+  ]
+};
+let sqlEnginePromise=null,sqlDb=null;
+const PYTHON_TASKS=[
+  {title:'Aggregate paid orders',prompt:'Calculate the paid revenue for each customer and print customers in id order.',code:`orders = [
+    {"customer_id": 1, "amount": 125.0, "status": "paid"},
+    {"customer_id": 1, "amount": 40.0, "status": "pending"},
+    {"customer_id": 2, "amount": 220.0, "status": "paid"},
+    {"customer_id": 2, "amount": 80.0, "status": "paid"},
+]
+
+# TODO: sum only paid orders per customer and print the totals.
+`,solution:`orders = [
+    {"customer_id": 1, "amount": 125.0, "status": "paid"},
+    {"customer_id": 1, "amount": 40.0, "status": "pending"},
+    {"customer_id": 2, "amount": 220.0, "status": "paid"},
+    {"customer_id": 2, "amount": 80.0, "status": "paid"},
+]
+
+totals = {}
+for order in orders:
+    if order["status"] == "paid":
+        customer_id = order["customer_id"]
+        totals[customer_id] = totals.get(customer_id, 0) + order["amount"]
+
+for customer_id in sorted(totals):
+    print(customer_id, totals[customer_id])`},
+  {title:'Deduplicate events',prompt:'Keep the most recent event for each event_id. The timestamps are ISO-formatted strings.',code:`events = [
+    {"event_id": "e1", "updated_at": "2026-01-01T10:00:00", "value": "old"},
+    {"event_id": "e1", "updated_at": "2026-01-02T10:00:00", "value": "new"},
+    {"event_id": "e2", "updated_at": "2026-01-01T09:00:00", "value": "only"},
+]
+
+# TODO: keep the latest record per event_id and print the results.
+`,solution:`events = [
+    {"event_id": "e1", "updated_at": "2026-01-01T10:00:00", "value": "old"},
+    {"event_id": "e1", "updated_at": "2026-01-02T10:00:00", "value": "new"},
+    {"event_id": "e2", "updated_at": "2026-01-01T09:00:00", "value": "only"},
+]
+
+latest = {}
+for event in events:
+    key = event["event_id"]
+    if key not in latest or event["updated_at"] > latest[key]["updated_at"]:
+        latest[key] = event
+
+for key in sorted(latest):
+    print(latest[key])`},
+  {title:'Process rows in batches',prompt:'Process records in batches of two and print each batch without building a second full copy of the input.',code:`records = list(range(7))
+
+def batches(rows, size):
+    # TODO: yield slices of at most size elements.
+    pass
+
+for batch in batches(records, 2):
+    print(batch)
+`,solution:`records = list(range(7))
+
+def batches(rows, size):
+    for start in range(0, len(rows), size):
+        yield rows[start:start + size]
+
+for batch in batches(records, 2):
+    print(batch)`}
+];
+let pythonWorker=null,pythonWorkerUrl='',pythonRunId=0,pythonTimer=null,pythonPending=null;
+const PYTHON_CDN='https://cdn.jsdelivr.net/pyodide/v0.27.7/full/';
+
+const blank=()=>({cn:{},td:[],days:{},goal:3});
+let S=null,doc=null,mode='',name='',f='open',tm=null,busy=false,again=false,isGate=true;
+const to=(p,ms)=>Promise.race([p,new Promise(r=>setTimeout(()=>r(null),ms))]);
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',4000)}
+function persist(){
+  if(mode==='guest'){try{localStorage.setItem('de2',JSON.stringify(S))}catch(e){}return}
+  if(!doc)return;clearTimeout(tm);tm=setTimeout(flush,500);
+}
+async function flush(){
+  if(busy){again=true;return}
+  busy=true;
+  try{await doc.set(JSON.parse(JSON.stringify(S)))}catch(e){toast('Could not save your progress. Check your connection.')}
+  busy=false;if(again){again=false;flush()}
+}
+
+function gate(m,guest){
+  isGate=true;
+  $('#app').innerHTML=`<main class="gate"><div class="card"><div class="brand" style="margin-left:0">Pipeline<b>Prep</b></div>
+  <span class="lesson-kicker">Professional interview preparation</span><h1>Build job-ready data engineering skills</h1>
+  <p class="mute">Follow a focused 24-week roadmap, study each concept in depth, practise SQL and Python, rehearse interview answers, and track your consistency.</p>
+  <div class="lesson-grid" style="margin:16px 0"><section class="lesson-section"><h3>Structured learning</h3><p>13 technologies, 88 concepts, and a clear phase-by-phase plan.</p></section><section class="lesson-section"><h3>Practice in context</h3><p>Run SQL and Python exercises without leaving your study page.</p></section></div>
+  <p class="mute">Sign in with Claude for private cloud progress, or continue as a guest to use the full study workspace on this device.</p>
+  <p role="status" ${m?'':'hidden'} style="font-weight:700">${esc(m||'')}</p>
+  <button class="btn" data-act="in">Sign in with Claude</button>
+  <button class="btn ghost" data-act="guest">Continue as guest on this device</button></div></main>`;
+}
+async function signIn(){
+  gate('Checking your Claude account…');
+  try{
+    const c=window.claude;
+    const user=c&&await to(c.use('user'),10000),d=c&&await to(c.use('db'),10000);
+    const me=user&&await to(user.me(),10000);
+    if(!me||!me.id||!d)return gate('We couldn’t verify a Claude account here. Open this link while signed in to claude.ai, or continue as a guest.',true);
+    doc=d.doc('data/users/'+me.id+'/state');
+    const snap=await to(doc.get(),10000);
+    if(!snap||(!snap.exists&&snap.metadata.fromCache)){doc=null;return gate('Loading your progress failed. Please try again.',true)}
+    S=Object.assign(blank(),snap.exists?snap.data():{});
+    name=(me.name||'').split(' ')[0]||'there';mode='user';start();
+  }catch(e){doc=null;gate('Sign-in failed. Please try again.',true)}
+}
+function guest(){
+  let s=null;try{s=JSON.parse(localStorage.getItem('de2'))}catch(e){}
+  S=Object.assign(blank(),s||{});mode='guest';name='guest';start();
+}
+function start(){isGate=false;if(!location.hash)location.hash='home';render();window.scrollTo(0,0)}
+function out(){clearTimeout(tm);if(mode==='user'&&doc&&S)flush();if(pythonPending){clearTimeout(pythonTimer);pythonPending=null}stopPythonWorker();S=null;doc=null;mode='';gate('')}
+
+const prog=t=>{let d=0;t.tp.forEach((_,i)=>{if(S.cn[t.id+':'+i])d++});return[d,t.tp.length]};
+const total=()=>{let d=0,n=0;T.forEach(t=>{const p=prog(t);d+=p[0];n+=p[1]});return[d,n]};
+const cur=()=>O.map(i=>TM[i]).find(t=>{const p=prog(t);return p[0]<p[1]});
+const hrs=k=>(S.days[k]||{}).h||0;
+const streak=()=>{let n=0,i=hrs(ago(0))>0?0:1;while(hrs(ago(i))>0){n++;i++}return n};
+const bar=(a,b)=>`<div class="bar" role="progressbar" aria-valuenow="${b?Math.round(a/b*100):0}" aria-valuemin="0" aria-valuemax="100"><i style="width:${b?a/b*100:0}%"></i></div>`;
+const fmt=d=>new Date(d+'T00:00').toLocaleDateString(undefined,{day:'numeric',month:'short'});
+
+function home(){
+  const c=cur(),[d,n]=total(),open=S.td.filter(x=>!x.done),tdy=dk(new Date());
+  const soon=[...open].sort((a,b)=>(a.due||'9')<(b.due||'9')?-1:1).slice(0,4);
+  return `<h1>Welcome back, ${esc(name)}</h1><p class="mute">Follow the roadmap one technology at a time, and log your hours every day.</p>
+  <section class="card"><h2>${c?'Next up: '+c.n:'Roadmap complete'}</h2>
+  <p class="mute">${c?esc(c.ds):'You have finished every topic. Keep revising and take mock interviews.'}</p>
+  ${c?bar(...prog(c))+`<p class="mute" style="margin:8px 0 14px">${prog(c)[0]} of ${prog(c)[1]} topics done</p><a class="btn" href="#t-${c.id}">Continue ${esc(c.n)}</a>`:''}</section>
+  <div class="stats"><div class="stat"><b>${streak()}</b><span class="mute">day streak</span></div>
+  <div class="stat"><b>${Math.round(d/n*100)}%</b><span class="mute">roadmap done</span></div>
+  <div class="stat"><b>${hrs(tdy)}/${S.goal}h</b><span class="mute">studied today</span></div>
+  <div class="stat"><b>${open.length}</b><span class="mute">open to-dos</span></div></div>
+  <section class="card"><h2>Your to-do list</h2>${soon.length?soon.map(todoRow).join(''):'<p class="mute">Nothing open. Add a task on the To-do page.</p>'}
+  <a class="btn ghost" href="#todo" style="margin-top:12px">Open to-do list</a></section>`;
+}
+function roadmap(){
+  const c=cur();
+  return `<h1>Roadmap</h1><p class="mute">24 weeks at 2–3 hours a day. Work top to bottom; each step opens its own page.</p>`+
+  P.map((p,i)=>{
+    const ts=p[3].map(id=>TM[id]),done=ts.every(t=>prog(t)[0]===prog(t)[1]),now=c&&p[3].includes(c.id);
+    return `<section class="phase ${done?'done':now?'now':''}"><h2>Phase ${i+1}: ${p[0]}${done?' ✓':''}</h2><p class="mute">${p[1]}. ${p[2]}</p>
+    ${ts.map(t=>{const [a,b]=prog(t);return `<a class="step" href="#t-${t.id}"><span><b>${t.n}</b>${c&&c.id===t.id?'<span class="pill">You are here</span>':''}</span><span class="row" style="flex-wrap:nowrap;align-items:center"><span class="mute" style="font-size:13px">${a}/${b}</span>${bar(a,b)}</span></a>`}).join('')}</section>`}).join('');
+}
+function resources(){
+  const nc=T.reduce((a,t)=>a+t.tp.length,0);
+  return `<h1>Resources</h1><p class="mute">${T.length} technologies and ${nc} concepts, grouped by roadmap phase. Every lesson is inside its technology page, so you can stay here.</p>
+  <input type="text" id="srch" placeholder="Search technologies and concepts" aria-label="Search technologies and concepts" autocomplete="off">
+  <div id="searchEmpty" class="search-empty" hidden role="status">No technologies or concepts match that search.</div>`+
+  P.map(p=>`<div class="pg"><h2 style="margin-top:22px">${p[0]}</h2><div class="grid">${p[3].map(id=>{const t=TM[id],[a,b]=prog(t);return `<a class="tcard" href="#t-${id}" data-s="${esc((t.n+' '+t.tp.join(' ')).toLowerCase())}"><h3>${t.n}</h3><p class="mute" style="font-size:14px;margin:0 0 4px">${esc(t.ds)}</p><p class="mute" style="font-size:13px;margin:0">${a}/${b} concepts learned</p>${bar(a,b)}</a>`}).join('')}</div></div>`).join('');
+}
+function sqlLab(){
+  return `<section class="card"><h2>SQL practice lab</h2>
+  <p>Write and run SQL against sample tables for customers, orders, employees, and staging_customers. Your query and sample data stay in this browser.</p>
+  <details><summary>View sample schema</summary><pre class="code">customers(customer_id, customer_name, email)
+orders(order_id, customer_id, order_amount, order_status, ordered_at)
+employees(employee_id, employee_name, department, salary)
+staging_customers(customer_id, email, updated_at, sequence_id)
+accounts(account_id, balance)</pre></details>
+  <label class="l" for="sqlTask">Practice challenge</label><select id="sqlTask" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)">${SQL_TASKS.map((x,i)=>`<option value="${i}">${esc(x.title)}</option>`).join('')}</select>
+  <p id="sqlPrompt" class="mute" style="margin:10px 0">${esc(SQL_TASKS[0].prompt)}</p>
+  <label class="l" for="sqlEditor">SQL editor</label><textarea id="sqlEditor" class="editor" spellcheck="false" aria-label="SQL editor">${esc(SQL_TASKS[0].code)}</textarea>
+  <div id="sqlSolution"><details><summary>Show one solution</summary><pre class="code">${esc(SQL_TASKS[0].solution)}</pre></details></div>
+  <p class="editor-help">Tip: press Ctrl+Enter (or Command+Enter) to run. The playground uses SQLite syntax and sample data. The SQL engine downloads on first use; your SQL is not sent to a server.</p>
+  <div class="row"><button class="btn" type="button" data-run-sql>Run query</button><button class="btn ghost" type="button" data-reset-sql>Reset editor and sample data</button></div>
+  <div class="result" id="sqlResult" role="status" aria-live="polite"></div></section>`;
+}
+function selectSqlTask(){
+  const task=SQL_TASKS[+$('#sqlTask').value],prompt=$('#sqlPrompt'),editor=$('#sqlEditor'),solution=$('#sqlSolution'),output=$('#sqlResult');
+  if(!task||!prompt||!editor)return;
+  prompt.textContent=task.prompt;editor.value=task.code;
+  if(solution)solution.innerHTML=`<details><summary>Show one solution</summary><pre class="code">${esc(task.solution)}</pre></details>`;
+  if(output)output.textContent='';
+}
+function pythonLab(){
+  return `<section class="card"><h2>Python practice lab</h2>
+  <p>Practise transformations and streaming patterns with a Python runtime running in a browser worker. Your code runs locally and is not sent to a server.</p>
+  <label class="l" for="pythonTask">Practice challenge</label><select id="pythonTask" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)">${PYTHON_TASKS.map((x,i)=>`<option value="${i}">${esc(x.title)}</option>`).join('')}</select>
+  <p id="pythonPrompt" class="mute" style="margin:10px 0">${esc(PYTHON_TASKS[0].prompt)}</p>
+  <label class="l" for="pythonEditor">Python editor</label><textarea id="pythonEditor" class="editor" spellcheck="false" aria-label="Python editor">${esc(PYTHON_TASKS[0].code)}</textarea>
+  <div id="pythonSolution"><details><summary>Show one solution</summary><pre class="code">${esc(PYTHON_TASKS[0].solution)}</pre></details></div>
+  <p class="editor-help">The Python runtime downloads on first use and may take up to 90 seconds to start. Code runs in an isolated worker and stops after 15 seconds. The runner includes Python’s standard library; packages such as pandas, requests, and PySpark are not preinstalled. Press Ctrl+Enter (or Command+Enter) to run.</p>
+  <div class="row"><button class="btn" type="button" data-run-python>Run code</button><button class="btn ghost" type="button" data-reset-python>Reset editor</button></div>
+  <div class="result" id="pythonResult" role="status" aria-live="polite"></div></section>`;
+}
+function selectPythonTask(){
+  const task=PYTHON_TASKS[+$('#pythonTask').value],prompt=$('#pythonPrompt'),editor=$('#pythonEditor'),solution=$('#pythonSolution'),output=$('#pythonResult');
+  if(!task||!prompt||!editor)return;
+  prompt.textContent=task.prompt;editor.value=task.code;
+  if(solution)solution.innerHTML=`<details><summary>Show one solution</summary><pre class="code">${esc(task.solution)}</pre></details>`;
+  if(output)output.textContent='';
+}
+function stopPythonWorker(){
+  if(pythonWorker)pythonWorker.terminate();
+  pythonWorker=null;
+  if(pythonWorkerUrl)URL.revokeObjectURL(pythonWorkerUrl);
+  pythonWorkerUrl='';
+}
+function finishPythonRun(id,message,isError){
+  if(!pythonPending||pythonPending.id!==id)return;
+  clearTimeout(pythonTimer);pythonTimer=null;
+  const {output,button}=pythonPending;
+  output.textContent=message;
+  output.classList.toggle('error',isError);
+  button.disabled=false;pythonPending=null;
+}
+function makePythonWorker(){
+  const source=`importScripts('${PYTHON_CDN}pyodide.js');
+let runtime;
+self.onmessage=async event=>{
+  const {id,code,type}=event.data;
+  try{
+    if(type==='load'){
+      if(!runtime){
+      runtime=await loadPyodide({indexURL:'${PYTHON_CDN}'});
+      }
+      self.postMessage({id,type:'ready'});
+      return;
+    }
+    let output='';
+    runtime.setStdout({batched:msg=>{output+=msg+'\\n'}});
+    runtime.setStderr({batched:msg=>{output+=msg+'\\n'}});
+    await runtime.runPythonAsync(code);
+    self.postMessage({id,type:'result',output:output||'(Code ran successfully with no printed output.)'});
+  }catch(error){self.postMessage({id,type:'error',error:error&&error.message?error.message:String(error)})}
+};`;
+  pythonWorkerUrl=URL.createObjectURL(new Blob([source],{type:'text/javascript'}));
+  pythonWorker=new Worker(pythonWorkerUrl);
+  pythonWorker.onmessage=e=>{
+    const data=e.data;
+    if(!pythonPending||data.id!==pythonPending.id)return;
+    if(data.type==='ready'){
+      pythonPending.output.textContent='Python is ready; running your code…';
+      clearTimeout(pythonTimer);
+      pythonTimer=setTimeout(()=>{const id=pythonPending&&pythonPending.id;stopPythonWorker();if(id!==null&&id!==undefined)finishPythonRun(id,'Execution stopped after 15 seconds. Check for an infinite loop or unusually large workload.',true)},15000);
+      pythonWorker.postMessage({id:data.id,type:'execute',code:pythonPending.code});
+    }else finishPythonRun(data.id,data.type==='error'?'Python error: '+data.error:data.output,data.type==='error');
+  };
+  pythonWorker.onerror=e=>{
+    const id=pythonPending&&pythonPending.id;
+    stopPythonWorker();
+    if(id!==null&&id!==undefined)finishPythonRun(id,'Python runtime failed to load or crashed: '+e.message,true);
+  };
+}
+function runPython(){
+  const output=$('#pythonResult'),button=$('[data-run-python]'),editor=$('#pythonEditor');
+  if(!output||!button||!editor)return;
+  if(!window.Worker||!window.Blob||!window.URL.createObjectURL){output.textContent='This browser does not support the isolated Python runner.';return}
+  if(pythonPending)return;
+  try{if(!pythonWorker)makePythonWorker()}
+  catch(e){output.textContent='Could not start the Python worker: '+e.message;return}
+  const id=++pythonRunId;
+  pythonPending={id,output,button,code:editor.value};button.disabled=true;output.textContent='Loading the Python runtime…';
+  pythonTimer=setTimeout(()=>{stopPythonWorker();finishPythonRun(id,'Python runtime timed out while loading. Check your connection and try again.',true)},90000);
+  pythonWorker.postMessage({id,type:'load'});
+}
+function resetPythonEditor(){
+  const task=$('#pythonTask'),editor=$('#pythonEditor'),output=$('#pythonResult');
+  if(!task||!editor)return;
+  editor.value=PYTHON_TASKS[+task.value].code;
+  if(output)output.textContent='';
+}
+const SQL_CDN='https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/';
+const SQL_SEED=`CREATE TABLE customers(customer_id INTEGER PRIMARY KEY, customer_name TEXT NOT NULL, email TEXT);
+INSERT INTO customers VALUES
+  (1,'Amit Sharma','amit@example.com'),
+  (2,'Priya Patel','priya@example.com'),
+  (3,'Jordan Lee','jordan@example.com'),
+  (4,'Sam Rivera',NULL);
+CREATE TABLE orders(order_id INTEGER PRIMARY KEY, customer_id INTEGER, order_amount REAL, order_status TEXT, ordered_at TEXT);
+INSERT INTO orders VALUES
+  (101,1,125.00,'paid','2026-01-03'),
+  (102,1,40.00,'pending','2026-01-08'),
+  (103,2,220.00,'paid','2026-01-09'),
+  (104,2,80.00,'paid','2026-01-12'),
+  (105,4,0.00,'refunded','2026-01-13');
+CREATE TABLE employees(employee_id INTEGER PRIMARY KEY, employee_name TEXT, department TEXT, salary INTEGER);
+INSERT INTO employees VALUES
+  (1,'Asha','Engineering',120000),
+  (2,'Ben','Engineering',110000),
+  (3,'Chen','Engineering',110000),
+  (4,'Devi','Analytics',105000),
+  (5,'Eli','Analytics',95000);
+CREATE TABLE staging_customers(customer_id INTEGER, email TEXT, updated_at TEXT, sequence_id INTEGER);
+INSERT INTO staging_customers VALUES
+  (1,'old@example.com','2026-01-01',1),
+  (1,'amit@example.com','2026-02-01',2),
+  (2,'priya@example.com','2026-01-15',3),
+  (3,'jordan@example.com','2026-01-20',4);
+CREATE TABLE accounts(account_id INTEGER PRIMARY KEY, balance REAL NOT NULL);
+INSERT INTO accounts VALUES (1,500),(2,250);`;
+function loadSqlEngine(){
+  if(!sqlEnginePromise){
+    sqlEnginePromise=(async()=>{
+      if(!window.initSqlJs)await new Promise((resolve,reject)=>{
+        const script=document.createElement('script');
+        script.src=SQL_CDN+'sql-wasm.js';
+        script.onload=resolve;
+        script.onerror=()=>reject(new Error('Could not download the local SQL engine. Check your connection and try again.'));
+        document.head.appendChild(script);
+      });
+      return window.initSqlJs({locateFile:file=>SQL_CDN+file});
+    })().catch(e=>{sqlEnginePromise=null;throw e});
+  }
+  return sqlEnginePromise;
+}
+async function resetSqlDb(){
+  const SQL=await loadSqlEngine(),next=new SQL.Database();
+  next.exec(SQL_SEED);
+  if(sqlDb)sqlDb.close();
+  sqlDb=next;
+}
+function renderSqlResults(tables){
+  if(!tables.length)return '<p class="status">Query ran successfully. This statement did not return rows.</p>';
+  return tables.map(t=>{
+    const rows=t.values.slice(0,200);
+    return `<p class="editor-help">${t.values.length} row(s) returned${t.values.length>200?' (showing first 200)':''}.</p><table><thead><tr>${t.columns.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(v=>`<td>${esc(v===null?'NULL':String(v))}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  }).join('');
+}
+async function runSql(){
+  const output=$('#sqlResult'),button=$('[data-run-sql]');
+  if(!output||!button)return;
+  button.disabled=true;output.innerHTML='<p class="status">Preparing the in-browser SQL engine…</p>';
+  try{
+    if(!sqlDb)await resetSqlDb();
+    const query=$('#sqlEditor').value.trim();
+    if(!query){output.innerHTML='<p class="status">Enter a SQL statement to run.</p>';return}
+    output.innerHTML=renderSqlResults(sqlDb.exec(query));
+  }catch(e){output.innerHTML=`<p class="status">SQL error: ${esc(e&&e.message?e.message:String(e))}</p>`}
+  finally{button.disabled=false}
+}
+async function resetSqlWorkspace(){
+  const output=$('#sqlResult'),editor=$('#sqlEditor'),task=$('#sqlTask');
+  if(!editor||!task)return;
+  editor.value=SQL_TASKS[+task.value].code;
+  if(output)output.textContent='Resetting the sample database…';
+  try{await resetSqlDb();if(output)output.innerHTML='<p class="status">Editor and sample data reset.</p>'}
+  catch(e){if(output)output.innerHTML=`<p class="status">Could not reset the SQL workspace: ${esc(e&&e.message?e.message:String(e))}</p>`}
+}
+function tech(id){
+  const t=TM[id];if(!t)return '<h1>Not found</h1><a class="btn" href="#resources">Back to resources</a>';
+  const i=O.indexOf(id),[a,b]=prog(t),pv=O[i-1],nx=O[i+1],ph=phOf(id);
+  return `<a class="crumb" href="#resources">← All resources</a><h1>${t.n}</h1>
+  <p class="mute">Phase ${ph+1}: ${P[ph][0]}. ${esc(t.ds)}</p>${bar(a,b)}<p class="mute" style="margin:6px 0 16px">${a} of ${b} concepts learned. Tick each concept when you can explain it without notes.</p>
+  ${technologyOverview(t)}
+  <h2>Concepts</h2><p class="mute">Deep dives include worked examples and interview guidance. Built-in explanations work offline; Claude can expand them when available.</p>${t.cs.map((c,k)=>{const key=id+':'+k,on=S.cn[key],syntax=c.c||(id==='sql'?SQL_EXAMPLES[c.t]:id==='python'?PYTHON_EXAMPLES[c.t]:'');return `<section class="card"><div class="chk ${on?'done':''}" style="border:0;padding:0"><input type="checkbox" id="c${k}" data-tk="${key}" ${on?'checked':''}><label for="c${k}"><h3 style="display:inline">${k+1}. ${esc(c.t)}</h3></label></div>
+  <p style="margin:10px 0">${esc(c.x)}</p>${syntax?`<h4 style="margin:10px 0 6px">Syntax and example</h4><pre class="code">${esc(syntax)}</pre>`:''}<button class="btn ghost ask" type="button" data-ask="c|${id}|${k}" aria-controls="a-c${id}${k}" aria-expanded="${A['c'+id+k]?'true':'false'}">Explain in depth</button><div class="ans" id="a-c${id}${k}">${answer('c'+id+k)}</div></section>`}).join('')}
+  ${id==='sql'?sqlLab():id==='python'?pythonLab():''}
+  <h2 style="margin-top:24px">Interview questions</h2><section class="card">${t.q.map((x,k)=>`<div class="chk" style="display:block"><p style="margin:0 0 6px"><b>${esc(x)}</b></p><button class="btn ghost ask" type="button" data-ask="q|${id}|${k}" aria-controls="a-q${id}${k}" aria-expanded="${A['q'+id+k]?'true':'false'}">Show a model answer</button><div class="ans" id="a-q${id}${k}">${answer('q'+id+k)}</div></div>`).join('')}</section>
+  <h2>Go further</h2><section class="card">${t.l.map(x=>`<p><a href="${x[1]}" target="_blank" rel="noopener noreferrer"><b>${esc(x[0])}</b></a></p>`).join('')}</section>
+  <div class="nav2">${pv?`<a class="btn ghost" href="#t-${pv}">← ${TM[pv].n}</a>`:'<span></span>'}${nx?`<a class="btn" href="#t-${nx}">Next: ${TM[nx].n} →</a>`:''}</div>`;
+}
+function technologyOverview(t){
+  const lib=window.LESSON_LIBRARY&&window.LESSON_LIBRARY[t.id];
+  if(!lib)return '';
+  const ctx=STUDY_CONTEXT[t.id]||STUDY_CONTEXT.design;
+  return `<section class="card"><span class="lesson-kicker">Technology overview</span><h2>${esc(t.n)} in one picture</h2>
+  <p>${esc(lib.overview)}</p>
+  <div class="tech-detail-grid">
+    <div><b>What it solves</b>${esc(ctx.role)}</div>
+    <div><b>Typical input</b>${esc(ctx.input)}</div>
+    <div><b>Reliable output</b>${esc(ctx.output)}</div>
+    <div><b>Proof of correctness</b>${esc(ctx.checks)}</div>
+  </div>
+  ${flowDiagram(lib.role,'The main flow for this technology')}
+  <div class="lesson-grid">
+    <section class="lesson-section"><h3>When to use ${esc(t.n)}</h3><p>${esc(ctx.normal)}</p></section>
+    <section class="lesson-section"><h3>When to reconsider</h3><p>${esc(ctx.edge)}</p></section>
+  </div>
+  <section class="lesson-section"><h3>Interview focus</h3><p>${esc(ctx.interview)}</p></section>
+  </section>`;
+}
+function flowDiagram(role,caption){
+  const nodes=role.split('->').map(x=>x.trim()).filter(Boolean);
+  if(!nodes.length)return '';
+  const width=Math.max(720,nodes.length*150),step=width/nodes.length,boxW=Math.min(132,step-28),boxH=66;
+  const markerId='arrow-'+Math.abs([...role].reduce((n,c)=>((n<<5)-n+c.charCodeAt(0))|0,0)).toString(36);
+  const wrapLabel=text=>{
+    const words=text.split(/\s+/),lines=[],limit=14;
+    let line='';
+    words.forEach(word=>{
+      if((line+' '+word).trim().length>limit&&line){lines.push(line);line=word}
+      else line=(line+' '+word).trim();
+    });
+    if(line)lines.push(line);
+    return lines.slice(0,3);
+  };
+  const svgNodes=nodes.map((node,i)=>{
+    const x=i*step+step/2,y=70;
+    const lines=wrapLabel(node);
+    const arrow=i<nodes.length-1?`<line class="flow-arrow" x1="${x+boxW/2+8}" y1="${y}" x2="${(i+1)*step+step/2-boxW/2-8}" y2="${y}" marker-end="url(#${markerId})"/>`:'';
+    const text=lines.map((line,j)=>`<tspan x="${x}" dy="${j===0?(-((lines.length-1)*7)):14}">${esc(line)}</tspan>`).join('');
+    return `${arrow}<rect class="flow-node" x="${x-boxW/2}" y="${y-boxH/2}" width="${boxW}" height="${boxH}" rx="10"/><text class="flow-node-text" x="${x}" y="${y}">${text}</text>`;
+  }).join('');
+  return `<svg class="flow-diagram" viewBox="0 0 ${width} 150" role="img" aria-label="${esc(caption)}"><defs><marker id="${markerId}" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="var(--acc)"/></marker></defs>${svgNodes}</svg><p class="diagram-caption">${esc(caption)}</p>`;
+}
+const ctxInput=id=>{const c=STUDY_CONTEXT[id]||STUDY_CONTEXT.design;return c.input};
+const ctxOutput=id=>{const c=STUDY_CONTEXT[id]||STUDY_CONTEXT.design;return c.output};
+const ctxCheck=id=>{const c=STUDY_CONTEXT[id]||STUDY_CONTEXT.design;return c.checks};
+function localLesson(t,c,k){
+  const lib=window.LESSON_LIBRARY&&window.LESSON_LIBRARY[t.id];
+  const detail=lib&&lib.topics&&lib.topics[c.t];
+  if(!detail){
+    const ctx=STUDY_CONTEXT[t.id]||STUDY_CONTEXT.design;
+    return `<div class="lesson-intro"><div><span class="lesson-kicker">Concept lesson</span><h3>${esc(c.t)}</h3><p>${esc(c.x)}</p></div><span class="concept-count">${esc(t.n)}</span></div><section class="lesson-section"><h3>Core explanation</h3><p>${esc(ctx.role)}. Apply ${esc(c.t)} to ${esc(ctx.input)} and verify ${esc(ctx.checks)}.</p></section>`;
+  }
+  const flowSteps=detail.flow.match(/\d+\)\s*[^.]+(?:\.)?/g)||detail.flow.split('->').map(x=>x.trim());
+  const flowLabels=flowSteps.map(x=>x.replace(/^\d+\)\s*/,'').replace(/\.$/,''));
+  const diagram=flowDiagram(flowLabels.join(' -> '),'How '+c.t+' works step by step');
+  const visualSteps=[
+    ['Input',ctxInput(t.id)],
+    ['Decision',c.t],
+    ['Process',flowLabels[0]||detail.flow],
+    ['Output',ctxOutput(t.id)],
+    ['Verify',ctxCheck(t.id)]
+  ];
+  const conceptVisual=visualSteps.map(([label,text])=>`<div class="visual-step"><b>${esc(label)}</b>${esc(text)}</div>`).join('');
+  const codeLines=detail.code.split('\n').filter(Boolean);
+  const codeGuide=codeLines.length>1?[
+    ['Read the input',codeLines[0]],
+    ['Find the key operation',codeLines[Math.floor(codeLines.length/2)]],
+    ['Check the result',codeLines[codeLines.length-1]]
+  ]:[
+    ['Read the input','Identify the source or starting state.'],
+    ['Find the key operation','Locate the clause/function that applies this concept.'],
+    ['Check the result','Predict the output before running it.']
+  ];
+  const questions=t.id==='sql'?SQL_INTERVIEW[c.t]:t.id==='python'?PYTHON_INTERVIEW[c.t]:null;
+  const questionSection=questions?`<h3>Interview questions and answer points</h3>${questions.map(([q,a])=>`<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}`:'';
+  const practiceQuestions=topicPracticeQuestions(t,c,detail);
+  const practiceSection=practiceQuestions.map((x,i)=>`<details><summary>${i+1}. ${esc(x.question)}</summary><p><b>Answer guidance:</b> ${esc(x.guidance)}</p></details>`).join('');
+  const sqlPractice=t.id==='sql'?topicSqlPractice(c,k,detail):'';
+  return `<div class="lesson-intro"><div><span class="lesson-kicker">Detailed concept lesson</span><h3>${esc(c.t)}</h3><p>${esc(detail.definition)}</p></div><span class="concept-count">${esc(t.n)} · ${esc(lib.role)}</span></div>
+  <h3>Detailed explanation</h3>
+  <div class="lesson-grid">
+    <section class="lesson-section"><h3>Why this concept matters</h3><p>${esc(c.x)} In production, this choice controls correctness, recovery, and cost.</p></section>
+    <section class="lesson-section"><h3>How it works</h3><p>${esc(detail.flow)}</p></section>
+  </div>
+  ${diagram}
+  <h3>Picture of the concept</h3><div class="concept-visual">${conceptVisual}</div>
+  <p class="diagram-caption">Follow the path from input to verified output. The middle decision is the exact rule this topic controls.</p>
+  <h3>Syntax</h3><pre class="code">${esc(detail.code)}</pre>
+  <p class="mute">Syntax is the exact structure of the code. Read it in this order: source/input, operation, filter or decision, output, and validation.</p>
+  <h3>Multiple clear examples</h3><div class="lesson-examples">
+    <article class="lesson-example"><h3>1 · Normal example</h3><p>${esc(detail.example)}</p></article>
+    <article class="lesson-example"><h3>2 · Production edge case</h3><p>${esc(detail.pitfall)}</p></article>
+    <article class="lesson-example"><h3>3 · Interview explanation</h3><p>${esc(detail.interview)}</p></article>
+  </div>
+  <h3>Code walkthrough</h3>
+  <div class="code-walkthrough">${codeGuide.map(([title,line])=>`<div><b>${esc(title)}</b><code>${esc(line)}</code></div>`).join('')}</div>
+  <p class="mute">Read the code from input to output. Identify the exact line or clause that applies ${esc(c.t)}, then change one sample value and predict the result before running it.</p>
+  <div class="lesson-grid">
+    <section class="lesson-section"><h3>Common mistakes</h3><p>${esc(detail.pitfall)}</p></section>
+    <section class="lesson-section"><h3>Production verification</h3><p>Validate schema and required fields, compare expected and actual output, check row counts and key uniqueness, then rerun the same input and confirm the result is stable.</p></section>
+  </div>
+  <section class="lesson-section"><h3>Interview-ready answer</h3><p>${esc(detail.interview)}</p></section>
+  <h3>Practice questions</h3><section class="lesson-section">${practiceSection}</section>
+  ${sqlPractice}
+  <h3>Self-check before moving on</h3><div class="self-check">
+    <div><b>Can you explain it without notes?</b>State the definition, the input/output, and one trade-off in your own words.</div>
+    <div><b>Can you recognize the failure?</b>Describe the edge case, the wrong result it creates, and the check that catches it.</div>
+  </div>
+  ${questionSection}
+  <div class="lesson-actions"><button class="btn ghost" type="button" data-ask="c|${t.id}|${k}">Refresh this lesson</button></div>`;
+}
+function topicPracticeQuestions(t,c,detail){
+  const name=c.t;
+  return [
+    {
+      question:`Explain ${name} in your own words. Name the input, the transformation or decision, and the expected output.`,
+      guidance:`Use this definition: ${detail.definition} Then state the output in terms of ${ctxOutput(t.id)}.`
+    },
+    {
+      question:`Apply ${name} to this normal example: ${detail.example} What exact step changes the result, and what would you verify?`,
+      guidance:`Use the flow: ${detail.flow} Verify ${ctxCheck(t.id)} and compare an expected result with the actual result.`
+    },
+    {
+      question:`A production pipeline fails because ${detail.pitfall} What check would catch it before publishing?`,
+      guidance:`Identify the rule or key that is unstable, then check schema, grain, duplicates, row count, and rerun behavior.`
+    },
+    {
+      question:`Read the code below and change one input or condition. Predict the new output before running it.`,
+      guidance:`Code to reason about: ${detail.code} State the changed input, expected row/result, and the check that proves the prediction.`
+    }
+  ];
+}
+function topicSqlPractice(c,k,detail){
+  const id=`topic-sql-${k}`;
+  return `<section class="card"><h3>SQL practice editor · ${esc(c.t)}</h3>
+  <p>Run the example, change one condition or input, predict the result, and execute it. The editor uses the same sample database as the SQL lab.</p>
+  <label class="l" for="${id}">Practice query</label>
+  <textarea id="${id}" class="editor" spellcheck="false" aria-label="Practice query for ${esc(c.t)}">${esc(detail.code)}</textarea>
+  <p class="editor-help">Press Ctrl+Enter or Command+Enter to run. Use the sample schema shown in the SQL lab.</p>
+  <div class="row"><button class="btn" type="button" data-run-topic-sql="${k}">Run this query</button><button class="btn ghost" type="button" data-reset-topic-sql="${k}">Reset example</button></div>
+  <div class="result" id="${id}-result" role="status" aria-live="polite"></div></section>`;
+}
+async function runTopicSql(k){
+  const editor=$(`#topic-sql-${k}`),output=$(`#topic-sql-${k}-result`);
+  if(!editor||!output)return;
+  output.innerHTML='<p class="status">Preparing the in-browser SQL engine…</p>';
+  try{
+    if(!sqlDb)await resetSqlDb();
+    const query=editor.value.trim();
+    if(!query){output.innerHTML='<p class="status">Enter a SQL statement to run.</p>';return}
+    output.innerHTML=renderSqlResults(sqlDb.exec(query));
+  }catch(e){output.innerHTML=`<p class="status">SQL error: ${esc(e&&e.message?e.message:String(e))}</p>`}
+}
+function resetTopicSql(k){
+  const editor=$(`#topic-sql-${k}`),output=$(`#topic-sql-${k}-result`);
+  const c=TM.sql.cs[k],detail=window.LESSON_LIBRARY.sql.topics[c.t];
+  if(editor&&detail)editor.value=detail.code;
+  if(output)output.textContent='Example restored.';
+}
+function localSqlAnswer(question){
+  const q=question.toLowerCase();
+  if(q.includes('second highest salary'))return `<h3>Approach</h3><p>First decide whether “second highest” means the second distinct salary or the second employee. For the second distinct salary per department, use DENSE_RANK so equal salaries share a rank without gaps.</p><pre class="code">${esc(`WITH ranked AS (
+  SELECT department, employee_name, salary,
+         DENSE_RANK() OVER (
+           PARTITION BY department
+           ORDER BY salary DESC
+         ) AS salary_rank
+  FROM employees
+)
+SELECT department, employee_name, salary
+FROM ranked
+WHERE salary_rank = 2;`)}</pre><p>This returns all employees tied at the second-highest salary. If the interviewer wants only one row, clarify the tie-break rule and use ROW_NUMBER with a stable secondary ordering.</p>`;
+  if(q.includes('rank vs dense_rank'))return '<h3>Use the requirement to choose</h3><p>For salaries 100, 100, 90: ROW_NUMBER returns 1, 2, 3; RANK returns 1, 1, 3; DENSE_RANK returns 1, 1, 2. Use DENSE_RANK for the second distinct value and ROW_NUMBER when exactly one row must be selected. Explain how ties should behave.</p>';
+  if(q.includes('slow query'))return '<h3>Diagnose before changing it</h3><p>Reproduce the slow query with representative data and parameters. Inspect its plan for full scans, inaccurate row estimates, expensive joins, sorts, spills, and skew. Reduce columns and rows early, check join keys and statistics, then evaluate an index or rewrite only when the plan supports it.</p><h3>Verify the improvement</h3><p>Benchmark before and after with the same workload. Confirm the result is unchanged, and consider the index storage and write cost. Monitor latency and scanned rows in production rather than relying on one run.</p>';
+  if(q.includes('remove duplicate'))return `<h3>Keep the newest row for each key</h3><p>Define the business key and a deterministic tie-breaker, rank rows newest-first, then keep row one.</p><pre class="code">${esc(`WITH ranked AS (
+  SELECT customer_id, email, updated_at,
+         ROW_NUMBER() OVER (
+           PARTITION BY customer_id
+           ORDER BY updated_at DESC, sequence_id DESC
+         ) AS row_num
+  FROM staging_customers
+)
+SELECT customer_id, email, updated_at
+FROM ranked
+WHERE row_num = 1;`)}</pre><p>Without the sequence tie-breaker, equal timestamps can produce a different winner between runs. Confirm whether the key is really customer_id and whether older records should be retained for history.</p>`;
+  return '';
+}
+function localPythonAnswer(question){
+  const q=question.toLowerCase();
+  if(q.includes('50 gb'))return `<h3>Stream and bound memory</h3><p>Do not read the file into one list. Iterate over records or process bounded chunks, transform each chunk, and write results incrementally. Estimate the largest record/chunk and any join or aggregation state; if global state itself exceeds memory, use external storage or a distributed engine rather than assuming a generator alone solves it.</p><pre class="code">${esc(`def read_rows(path):
+    with open(path, encoding="utf-8") as file:
+        for line in file:
+            yield line
+
+for row in read_rows("large.csv"):
+    process(row)`)}</pre><p>For real CSV, use csv.DictReader instead of split(',') so quoted delimiters are handled. Track checkpoints, malformed rows, counts, and retry behavior.</p>`;
+  if(q.includes('list vs tuple vs set'))return '<h3>Choose for the access pattern</h3><p>Use a list for ordered, mutable sequences that may contain duplicates; a tuple for a fixed, immutable record; and a set for uniqueness and fast membership tests when order is not the requirement. A dict is usually best for key-to-value lookups such as aggregating by customer id. Consider memory, ordering, and whether values must be hashable.</p>';
+  if(q.includes('deduplicate'))return `<h3>Define the winner, then deduplicate</h3><p>Choose the business key and a deterministic freshness rule first. For a small in-memory dataset, keep the newest row by key in a dictionary; for data larger than memory, sort or use a database/window function rather than retaining every record.</p><pre class="code">${esc(`latest = {}
+for event in events:
+    key = event["event_id"]
+    if key not in latest or event["updated_at"] > latest[key]["updated_at"]:
+        latest[key] = event`)}</pre><p>Use a stable tie-breaker when timestamps can match and count discarded rows so unexpected duplicate rates are observable.</p>`;
+  return '';
+}
+function formatAnswer(text){
+  return String(text).split(/\n{2,}/).map(block=>{
+    const heading=block.match(/^\s{0,3}#{1,3}\s+(.+)$/);
+    return heading?`<h3>${esc(heading[1])}</h3>`:`<p>${esc(block).replace(/\n/g,'<br>')}</p>`;
+  }).join('');
+}
+async function ask(kind,id,k){
+  const t=TM[id],c=t.cs[k],key=kind+id+k;
+  const set=(x,html)=>{A[key]={value:x,html:!!html};const el=$('#a-'+key);if(el){if(html)el.innerHTML=x;else el.textContent=x};const button=[...document.querySelectorAll('[data-ask]')].find(x=>x.dataset.ask===`${kind}|${id}|${k}`);if(button)button.setAttribute('aria-expanded','true')};
+  const fallback=kind==='c'?localLesson(t,c,k):
+    id==='sql'&&localSqlAnswer(t.q[k])?localSqlAnswer(t.q[k]):
+    id==='python'&&localPythonAnswer(t.q[k])?localPythonAnswer(t.q[k]):
+    `<h3>Start with the decision</h3><p>Answer “${esc(t.q[k])}” by clarifying the requirements and stating your assumptions before choosing a design.</p>
+    <h3>Structure your answer</h3><p>Give a direct recommendation, describe the data flow step by step, and explain why each choice fits the expected volume, freshness, and correctness needs. Use a small concrete example from ${esc(t.n)}.</p>
+    <h3>Discuss trade-offs and failure handling</h3><p>Compare a reasonable alternative, name the main cost or limitation, and explain how you would handle retries, duplicate or late data, and recovery. Finish with the tests, metrics, and alerts you would use to prove the pipeline is healthy.</p>
+    <h3>Practice</h3><p>Give a two-minute answer, then identify one assumption that could change your design.</p>`;
+  set(fallback,true);
+  const q=kind==='c'?`You are a senior data engineering instructor. Teach "${c.t}" for an interview candidate learning ${t.n}. Use the supplied notes as the source of truth: "${c.x}". Give a genuinely detailed lesson of 500-700 words with clear headings: precise definition and mental model, how it works step by step, a realistic data-pipeline example, a short worked example or code when useful, trade-offs, failure modes and common mistakes, production checks, and a concise interview answer. Explain unfamiliar terms. Avoid generic filler and don't invent unsupported tool behavior.`
+   :`Give a detailed model answer to this data engineering interview question (topic: ${t.n}): "${t.q[k]}". Include assumptions to clarify, a direct recommendation, step-by-step reasoning, a concrete example, trade-offs and failure handling, and how to test and monitor the result. Use clear headings and enough detail to teach the concept.`;
+  try{
+    if(smp===undefined)smp=window.claude?await to(window.claude.use('sample'),8000):null;
+    if(!smp)return;
+    const r=await smp(q);
+    if(r&&r.text)set(formatAnswer(r.text),true);
+  }catch(e){
+    if(e&&e.code==='not_granted')return;
+    toast('Showing the built-in lesson because the optional AI explanation was unavailable.');
+  }
+}
+function todoRow(x){
+  const late=!x.done&&x.due&&x.due<dk(new Date());
+  return `<div class="chk ${x.done?'done':''}"><input type="checkbox" id="d${x.id}" data-td="${x.id}" ${x.done?'checked':''}><label for="d${x.id}"><span>${esc(x.t)}</span>${x.due?` <small class="${late?'late':'mute'}">${late?'Overdue: ':'Due '}${fmt(x.due)}</small>`:''}</label><button class="x" data-del="${x.id}" aria-label="Delete task">×</button></div>`;
+}
+function todo(){
+  const L=S.td.filter(x=>f==='all'||(f==='done')===x.done).sort((a,b)=>(a.due||'9')<(b.due||'9')?-1:1);
+  return `<h1>To-do list</h1><p class="mute">Your main task list. Add anything you need to finish, with an optional due date.</p>
+  <form id="todof" class="row card"><input type="text" id="tt" placeholder="New task, for example: finish window functions" aria-label="New task" required><input type="date" id="tdue" aria-label="Due date"><button class="btn">Add task</button></form>
+  <div class="tabs">${[['open','Open'],['done','Done'],['all','All']].map(x=>`<button data-f="${x[0]}" class="${f===x[0]?'on':''}">${x[1]}</button>`).join('')}</div>
+  <section class="card">${L.length?L.map(todoRow).join(''):'<p class="mute">No tasks here yet. Add your first task above.</p>'}</section>`;
+}
+function tracker(){
+  const k=dk(new Date()),day=S.days[k]||{h:0,n:''};
+  const ds=[6,5,4,3,2,1,0].map(i=>({h:hrs(ago(i)),l:new Date(ago(i)+'T00:00').toLocaleDateString(undefined,{weekday:'short'})}));
+  const mx=Math.max(S.goal,...ds.map(d=>d.h)),wk=ds.reduce((a,d)=>a+d.h,0);
+  return `<h1>Daily tracker</h1><p class="mute">${new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'})}</p>
+  <div class="stats"><div class="stat"><b>${streak()}</b><span class="mute">day streak</span></div><div class="stat"><b>${Math.round(wk*10)/10}h</b><span class="mute">last 7 days</span></div>
+  <div class="stat"><b>${Object.values(S.days).filter(d=>d.h>0).length}</b><span class="mute">days studied</span></div></div>
+  <section class="card"><h2>Today’s log</h2><label class="l" for="hr">Hours studied today</label><input type="number" id="hr" min="0" max="24" step="0.5" value="${day.h}">
+  <label class="l" for="gl">Daily goal in hours</label><input type="number" id="gl" min="0.5" max="12" step="0.5" value="${S.goal}">
+  <label class="l" for="nt">What did you learn today?</label><textarea id="nt" rows="5" placeholder="Key ideas, mistakes and questions to revisit">${esc(day.n||'')}</textarea></section>
+  <section class="card"><h2>Hours per day</h2><p class="mute">Amber bars reached your ${S.goal}h goal.</p>
+  <div class="chart">${ds.map(d=>`<div><i class="${d.h>=S.goal?'hit':''}" style="height:${d.h/mx*120}px" title="${d.h}h"></i>${d.l}</div>`).join('')}</div></section>`;
+}
+
+const NAV=[['home','Home'],['roadmap','Roadmap'],['resources','Resources'],['todo','To-do'],['tracker','Tracker']];
+function render(){
+  if(!S||isGate)return;
+  const r=location.hash.slice(1)||'home',pg=r.startsWith('t-')?'resources':r;
+  const body=r.startsWith('t-')?tech(r.slice(2)):({home,roadmap,resources,todo,tracker}[r]||home)();
+  const links=cl=>NAV.map(n=>`<a href="#${n[0]}" class="${pg===n[0]?'on':''}" ${pg===n[0]?'aria-current="page"':''}>${n[1]}</a>`).join('');
+  const currentTheme=theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  $('#app').innerHTML=`<div class="shell"><aside class="side"><div class="brand">Pipeline<b>Prep</b></div>${links()}
+  <div class="who">${esc(name)}<br><button class="btn ghost" data-act="out" style="margin-top:8px;padding:6px 12px">Sign out</button></div></aside>
+  <div><div class="mtop"><div class="brand">Pipeline<b>Prep</b></div><button class="btn ghost" data-act="out" style="padding:6px 12px">Sign out</button></div>
+  <div class="topbar"><div><span class="topbar-title">Data Engineering Prep</span><span class="topbar-sub">24-week interview roadmap</span></div><button class="icon-btn" type="button" data-act="theme" aria-label="Switch to ${currentTheme==='dark'?'light':'dark'} theme" title="Switch theme">${currentTheme==='dark'?'☀':'◐'}</button></div>
+  <main>${body}</main></div>
+  <nav class="bnav" aria-label="Main">${links()}</nav></div>`;
+}
+window.addEventListener('hashchange',()=>{render();window.scrollTo(0,0)});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act],[data-f],[data-del],[data-ask],[data-run-sql],[data-reset-sql],[data-run-python],[data-reset-python],[data-run-topic-sql],[data-reset-topic-sql]');if(!b)return;
+  if(b.dataset.ask){const[a,i,k]=b.dataset.ask.split('|');ask(a,i,+k)}
+  if(b.dataset.runSql!==undefined)runSql();
+  if(b.dataset.resetSql!==undefined)resetSqlWorkspace();
+  if(b.dataset.runPython!==undefined)runPython();
+  if(b.dataset.resetPython!==undefined)resetPythonEditor();
+  if(b.dataset.runTopicSql!==undefined)runTopicSql(+b.dataset.runTopicSql);
+  if(b.dataset.resetTopicSql!==undefined)resetTopicSql(+b.dataset.resetTopicSql);
+  if(b.dataset.act==='in')signIn();
+  if(b.dataset.act==='guest')guest();
+  if(b.dataset.act==='out')out();
+  if(b.dataset.act==='theme')toggleTheme();
+  if(b.dataset.f){f=b.dataset.f;render()}
+  if(b.dataset.del){S.td=S.td.filter(x=>x.id!==b.dataset.del);persist();render()}
+});
+document.addEventListener('submit',e=>{
+  e.preventDefault();
+  if(e.target.id==='todof'){
+    const t=$('#tt').value.trim();if(!t)return;
+    S.td.push({id:Date.now().toString(36),t,due:$('#tdue').value,done:false});f='open';persist();render();
+  }
+});
+document.addEventListener('change',e=>{
+  const t=e.target,k=dk(new Date());
+  if(t.id==='sqlTask'){
+    selectSqlTask();
+  }
+  if(t.id==='pythonTask')selectPythonTask();
+  if(t.dataset.tk){if(t.checked)S.cn[t.dataset.tk]=1;else delete S.cn[t.dataset.tk];persist();render()}
+  if(t.dataset.td){const x=S.td.find(y=>y.id===t.dataset.td);if(x){x.done=t.checked;persist();render()}}
+  if(t.id==='hr'){S.days[k]=Object.assign({h:0,n:''},S.days[k],{h:Math.max(0,+t.value||0)});persist();render()}
+  if(t.id==='gl'){S.goal=Math.max(.5,+t.value||3);persist();render()}
+});
+document.addEventListener('keydown',e=>{
+  if((e.target.id==='sqlEditor'||e.target.id==='pythonEditor')&&e.key==='Tab'){
+    e.preventDefault();
+    const editor=e.target,start=editor.selectionStart,end=editor.selectionEnd;
+    editor.setRangeText('  ',start,end,'end');
+    editor.dispatchEvent(new Event('input',{bubbles:true}));
+    return;
+  }
+  if((e.target.id==='sqlEditor'||e.target.id==='pythonEditor')&&(e.ctrlKey||e.metaKey)&&e.key==='Enter'){
+    e.preventDefault();
+    if(e.target.id==='sqlEditor')runSql();else runPython();
+  }
+  if(e.target.id&&e.target.id.startsWith('topic-sql-')&&(e.ctrlKey||e.metaKey)&&e.key==='Enter'){
+    e.preventDefault();runTopicSql(+e.target.id.replace('topic-sql-',''));
+  }
+});
+document.addEventListener('input',e=>{
+  if(e.target.id==='nt'){const k=dk(new Date());S.days[k]=Object.assign({h:0,n:''},S.days[k],{n:e.target.value});persist()}
+});
+document.addEventListener('input',e=>{
+  if(e.target.id!=='srch')return;
+  const v=e.target.value.toLowerCase().trim();
+  let visible=0;
+  document.querySelectorAll('.pg').forEach(g=>{let n=0;g.querySelectorAll('.tcard').forEach(c=>{const m=!v||c.dataset.s.includes(v);c.style.display=m?'':'none';if(m)n++});g.style.display=n?'':'none';visible+=n});
+  const empty=$('#searchEmpty');if(empty)empty.hidden=visible>0;
+});
+gate('');
+</script>
+</body>
+</html>
